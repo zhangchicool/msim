@@ -1,0 +1,208 @@
+#include "tree.h"
+#include "rate.h"
+#include "seqs.h"
+#include "utils.h"
+#include "output.h"
+#include <ctype.h>
+#include <math.h>
+#include <stdlib.h>
+#include <unistd.h>
+
+void helpMsg(void);
+void readCorrMatrix(const char *path, double *R, int n);
+
+int main (int argc, char *argv[]) {
+    FILE   *input = NULL, *output = NULL;
+    pPhyTree tree;
+    int    c, seed = -1;
+    /* continuous chars */
+    int    n_cont = 0, n_part_c;
+    double rate_c, var_c, p_mis_c;
+    char  *cor_file = NULL;
+    double *cor_mat = NULL;  // correlation matrix
+    /* discrete chars (binary) */
+    int    n_disc = 0, n_part_d, n_corr;
+    double rate_d, var_d, p_mis_d;
+    double a_pi = -1.0;   // Dirichlet alpha for state freqs; <0 = equal
+    double a_ex =  1.0;   // Dirichlet alpha for exchangeable rates in Q
+    
+    /* parse arguments */
+    while ((c = getopt(argc, argv, "i:o:c:d:e:f:R:s:")) != -1)
+    {
+        switch(c) {
+            case 'i':  // input tree file
+                input  = fopen(optarg, "r");
+                if (input == NULL) {
+                    printf("Error: unable to open input file!\n");
+                    helpMsg();
+                    exit(1);
+                }
+                break;
+            case 'o':  // output NEXUS file
+                output = fopen(optarg, "w");
+                if (output == NULL) {
+                    printf("Error: unable to open output file!\n");
+                    helpMsg();
+                    exit(1);
+                }
+                break;
+            case 'c':  // continuous chars
+                if (sscanf(optarg, "%d %d %lf %lf %lf",
+                           &n_cont, &n_part_c, &rate_c, &var_c, &p_mis_c) != 5) {
+                    printf("Error: -c expects 5 values: nChar nPart cRate rrVar pMiss\n");
+                    helpMsg();
+                    exit(1);
+                }
+                break;
+            case 'd':  // discrete chars
+                if (sscanf(optarg, "%d %d %d %lf %lf %lf",
+                           &n_disc, &n_part_d, &n_corr, &rate_d, &var_d, &p_mis_d) != 6) {
+                    printf("Error: -d expects 6 values: nChar nPart nCorr cRate rrVar pMiss\n");
+                    helpMsg();
+                    exit(1);
+                }
+                break;
+            case 'e':  // Dirichlet alpha for exchangeable rates in Q
+                a_ex = atof(optarg);
+                break;
+            case 'f':  // Dirichlet alpha for state frequencies
+                a_pi = atof(optarg);
+                break;
+            case 'R':  // correlation matrix file for continuous traits
+                cor_file = optarg;
+                break;
+            case 's':  // random number seed
+                seed = atoi(optarg);
+                break;
+        }
+    }
+
+    if (n_cont == 0 && n_disc == 0) {
+        printf("No characters specified. Use -c and/or -d.\n");
+        helpMsg();
+        exit(1);
+    } else {
+        printf("%d continuous and %d discrete characters\n", n_cont, n_disc);
+    }
+
+    if (n_cont > 0) {
+        cor_mat = (double *)calloc(n_cont * n_cont, sizeof(double));
+        if (!cor_mat) {
+            printf("Failed to allocate correlation matrix\n");
+            exit(1);
+        }
+        if (cor_file != NULL) {
+            readCorrMatrix(cor_file, cor_mat, n_cont);
+            printf("Correlation matrix read from '%s'\n", cor_file);
+        } else {
+            for (int i = 0; i < n_cont; i++)
+                cor_mat[i * n_cont + i] = 1.0;
+            printf("Continuous characters are independent.\n");
+        }
+    } else if (cor_file != NULL)
+        printf("Warning: -R given but no continuous characters (-c); ignored.\n");
+
+    if (n_disc > 0) {
+        if (n_corr == 2)
+            printf("Discrete characters are double-correlated.\n");
+        else if (n_corr == 3)
+            printf("Discrete characters are triple-correlated.\n");
+        else
+            printf("Discrete characters are independent.\n");
+    }
+
+    /* start simulation */    
+    setSeed(seed);
+
+    while ((c = fgetc(input)) != EOF) {
+        if (isspace(c))  continue;
+        ungetc(c, input);
+
+        /* read in rooted time tree */
+        tree = readTree(input);
+        // writeTree(stdout, tree);
+        showTreeInfo(stdout, tree);
+
+        /* simulate rates on tree */
+        simulateRates(tree, n_cont, n_part_c, rate_c, var_c,
+                            n_disc, n_part_d, rate_d, var_d);
+        
+        /* simulate continuous characters */
+        simulateCont(tree, n_cont, cor_mat);
+
+        /* simulate discrete characters */
+        simulateDisc(tree, n_disc, n_corr, a_pi, a_ex);
+        
+        /* write to file */
+        writeMrBayesCmd(output, tree, p_mis_c, p_mis_d);
+        
+        /* free memory of trees */
+        freeTree(tree);
+    }
+
+    fclose(input);
+    fclose(output);
+    if (cor_mat) free(cor_mat);
+    
+    printf("Done!\n");
+    return 0;
+}
+
+void helpMsg(void) {
+    // printf("Compile: gcc -o msim *.c -lm\n");
+    printf("Usage: ./msim -i <input> -o <output> [options]\n");
+    printf("  -i <file>  input tree file (Newick)\n");
+    printf("  -o <file>  output file (NEXUS/MrBayes)\n");
+    printf("  -c \"nChar nPart cRate rrVar pMiss\"     (continuous characters)\n");
+    printf("  -d \"nChar nPart nCorr cRate rrVar pMiss\" (discrete characters)\n");
+    printf("      nChar : number of characters\n");
+    printf("      nPart : number of partitions (shared rate within, independent across)\n");
+    printf("      cRate : base evolutionary (clock) rate\n");
+    printf("      rrVar : relative (clock) rate variance (0 = strict clock)\n");
+    printf("      nCorr : correlation group size for discrete characters:\n");
+    printf("              0/1=independent, 2=doublet, 3=triplet\n");
+    printf("      pMiss : proportion of (randomly) missing data\n");
+    printf("  -R <file>  n*n correlation matrix for continuous characters\n");
+    printf("  -e <alpha> Dirichlet alpha for exchangeable rates in Q\n");
+    printf("  -f <alpha> Dirichlet alpha for state frequencies in Q (default: <0 = equal)\n");
+    printf("  -s <int>   random number seed (default: time-based)\n");
+}
+
+/* read a n*n correlation matrix from a whitespace-delimited text file */
+void readCorrMatrix(const char *path, double *R, int n)
+{
+    int i, j;
+    FILE *fp = fopen(path, "r");
+    if (!fp) {
+        printf("Error: cannot open correlation matrix file '%s'\n", path);
+        exit(1);
+    }
+    for (i = 0; i < n; i++)
+        for (j = 0; j < n; j++)
+            if (fscanf(fp, "%lf", &R[i * n + j]) != 1) {
+                printf("Error: expected %d*%d = %d values in '%s'\n",
+                       n, n, n * n, path);
+                exit(1);
+            }
+    fclose(fp);
+    /* basic validation */
+    for (i = 0; i < n; i++) {
+        if (R[i * n + i] < 1.0 - 1e-8 || R[i * n + i] > 1.0 + 1e-8) {
+            printf("Error: diagonal element [%d][%d] = %g, expected 1.0\n",
+                   i, i, R[i * n + i]);
+            exit(1);
+        }
+        for (j = 0; j < i; j++) {
+            if (R[i * n + j] < -1.0 || R[i * n + j] > 1.0) {
+                printf("Error: element [%d][%d] = %g out of [-1,1]\n",
+                       i, j, R[i * n + j]);
+                exit(1);
+            }
+            if (fabs(R[i * n + j] - R[j * n + i]) > 1e-8) {
+                printf("Error: matrix not symmetric: [%d][%d]=%g vs [%d][%d]=%g\n",
+                       i, j, R[i * n + j], j, i, R[j * n + i]);
+                exit(1);
+            }
+        }
+    }
+}
