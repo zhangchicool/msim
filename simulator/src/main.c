@@ -27,38 +27,29 @@ int main (int argc, char *argv[]) {
     double a_ex =  1.0;   // Dirichlet alpha for exchangeable rates in Q
     
     /* parse arguments */
-    while ((c = getopt(argc, argv, "i:o:c:d:e:f:R:s:")) != -1)
+    while ((c = getopt(argc, argv, "hi:o:c:d:e:f:R:s:")) != -1)
     {
         switch(c) {
+            case 'h':
+                helpMsg();
+                return 0;
             case 'i':  // input tree file
                 input  = fopen(optarg, "r");
-                if (input == NULL) {
-                    printf("Error: unable to open input file!\n");
-                    helpMsg();
-                    exit(1);
-                }
                 break;
             case 'o':  // output NEXUS file
                 output = fopen(optarg, "w");
-                if (output == NULL) {
-                    printf("Error: unable to open output file!\n");
-                    helpMsg();
-                    exit(1);
-                }
                 break;
             case 'c':  // continuous chars
                 if (sscanf(optarg, "%d %d %lf %lf %lf",
                            &n_cont, &n_part_c, &rate_c, &var_c, &p_mis_c) != 5) {
-                    printf("Error: -c expects 5 values: nChar nPart cRate rrVar pMiss\n");
-                    helpMsg();
+                    printf("Error: -c expects 5 values:'nChar nPart cRate rrVar pMiss'\n");
                     exit(1);
                 }
                 break;
             case 'd':  // discrete chars
                 if (sscanf(optarg, "%d %d %d %lf %lf %lf",
                            &n_disc, &n_part_d, &n_corr, &rate_d, &var_d, &p_mis_d) != 6) {
-                    printf("Error: -d expects 6 values: nChar nPart nCorr cRate rrVar pMiss\n");
-                    helpMsg();
+                    printf("Error: -d expects 6 values:'nChar nPart nCorr cRate rrVar pMiss'\n");
                     exit(1);
                 }
                 break;
@@ -77,12 +68,16 @@ int main (int argc, char *argv[]) {
         }
     }
 
+    if (input == NULL || output == NULL) {
+        printf("Error: unable to open input or output file!\n");
+        helpMsg();
+        exit(1);
+    }
+    
     if (n_cont == 0 && n_disc == 0) {
         printf("No characters specified. Use -c and/or -d.\n");
         helpMsg();
         exit(1);
-    } else {
-        printf("%d continuous and %d discrete characters\n", n_cont, n_disc);
     }
 
     if (n_cont > 0) {
@@ -93,22 +88,23 @@ int main (int argc, char *argv[]) {
         }
         if (cor_file != NULL) {
             readCorrMatrix(cor_file, cor_mat, n_cont);
-            printf("Correlation matrix read from '%s'\n", cor_file);
+            printf("%d continuous characters\n", n_cont);
+            printf("  with correlation matrix read from '%s'\n", cor_file);
         } else {
             for (int i = 0; i < n_cont; i++)
                 cor_mat[i * n_cont + i] = 1.0;
-            printf("Continuous characters are independent.\n");
+            printf("%d independent continuous characters\n", n_cont);
         }
     } else if (cor_file != NULL)
         printf("Warning: -R given but no continuous characters (-c); ignored.\n");
 
     if (n_disc > 0) {
         if (n_corr == 2)
-            printf("Discrete characters are double-correlated.\n");
+            printf("%d double-correlated discrete characters\n",  n_disc);
         else if (n_corr == 3)
-            printf("Discrete characters are triple-correlated.\n");
+            printf("%d triple-correlated discrete characters\n",  n_disc);
         else
-            printf("Discrete characters are independent.\n");
+            printf("%d independent binary discrete characters\n", n_disc);
     }
 
     /* start simulation */    
@@ -149,23 +145,24 @@ int main (int argc, char *argv[]) {
 }
 
 void helpMsg(void) {
-    // printf("Compile: gcc -o msim *.c -lm\n");
+    printf("Compile: gcc -o msim *.c -lm\n");
     printf("Usage: ./msim -i <input> -o <output> [options]\n");
     printf("  -i <file>  input tree file (Newick)\n");
     printf("  -o <file>  output file (NEXUS/MrBayes)\n");
-    printf("  -c \"nChar nPart cRate rrVar pMiss\"     (continuous characters)\n");
-    printf("  -d \"nChar nPart nCorr cRate rrVar pMiss\" (discrete characters)\n");
+    printf("  -c \"nChar nPart cRate rrVar pMiss\"       (continuous characters)\n");
+    printf("  -d \"nChar nPart nCorr cRate rrVar pMiss\" (binary discrete characters)\n");
     printf("      nChar : number of characters\n");
     printf("      nPart : number of partitions (shared rate within, independent across)\n");
     printf("      cRate : base evolutionary (clock) rate\n");
     printf("      rrVar : relative (clock) rate variance (0 = strict clock)\n");
-    printf("      nCorr : correlation group size for discrete characters:\n");
+    printf("      nCorr : correlation group size for binary discrete characters:\n");
     printf("              0/1=independent, 2=doublet, 3=triplet\n");
     printf("      pMiss : proportion of (randomly) missing data\n");
-    printf("  -R <file>  n*n correlation matrix for continuous characters\n");
-    printf("  -e <alpha> Dirichlet alpha for exchangeable rates in Q\n");
+    printf("  -R <file>  nChar*nChar correlation matrix for continuous characters\n");
+    printf("  -e <alpha> Dirichlet alpha for exchangeable rates in Q for discrete characters\n");
     printf("  -f <alpha> Dirichlet alpha for state frequencies in Q (default: <0 = equal)\n");
     printf("  -s <int>   random number seed (default: time-based)\n");
+    printf("  -h         print this help message and exit\n");
 }
 
 /* read a n*n correlation matrix from a whitespace-delimited text file */
