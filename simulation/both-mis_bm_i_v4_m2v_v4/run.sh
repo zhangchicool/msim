@@ -1,0 +1,21 @@
+#!/bin/bash
+
+echo "*" > run.log
+
+for i in {1..100}
+do
+  echo "** tree $i **" >> run.log
+  
+  # get the i-th tree
+  sed -n "$i"p  ../bd.trees > bd.tre
+  
+  # generate the data 
+  ../msim -i bd.tre -o data.nex -c "100 100 1.0 4.0 0.5" -d "100 100 1 1.0 4.0 0.5" >> run.log
+  
+  # run mrbayes to infer the parameters
+  ../mb cmd.nex >> run.log
+  
+  # rename files to avoid overwriting
+  mv data.nex        data_$i.nex
+  mv data.nex.con.tre sim_$i.con.tre
+done

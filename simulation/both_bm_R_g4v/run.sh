@@ -10,7 +10,7 @@ do
   sed -n "$i"p  ../bd.trees > bd.tre
   
   # generate the data 
-  Rscript ../cor_mat.R 100 >> run.log
+  Rscript ../cor_mat.R 100 10 1.0 >> run.log
   ../msim -i bd.tre -o data.nex -c "100  1  1.0 0.0 0.0" -R cor_mat.txt -d "100  1 2  1.0 0.0 0.0" -f 1.0 >> run.log
   
   # run mrbayes to infer the parameters
