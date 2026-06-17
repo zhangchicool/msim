@@ -186,7 +186,7 @@ void simDiscTrPb(pTreeNode p, double base, int pos, int k, double *pi) {
 void simulateDisc(pPhyTree tree, int len, int size, double aD, double aG) {
     /* simulate discrete characters (binary for now) given the tree;
        use GTR-like model for each group of correlated characters */
-    int i, j, l, useTrProb = 0;
+    int i, j, l, useTrProb = 1;
     double sum, pi[8]={0}, e[12]={0}, Q[8][8]={{0}};
     
     if (len <= 0) return;
