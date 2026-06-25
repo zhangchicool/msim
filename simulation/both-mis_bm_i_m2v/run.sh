@@ -10,7 +10,7 @@ do
   sed -n "$i"p  ../bd.trees > bd.tre
   
   # generate the data 
-  ../msim -i bd.tre -o data.nex -c "100  1  1.0 0.0 0.5" -d "100  1 1  1.0 0.0 0.5" >> run.log
+  ../msim -i bd.tre -o data.nex -c "100  1  1.0 0.0 0.5" -d "100  1  2 1.0 0.0 0.5" >> run.log
   
   # run mrbayes to infer the parameters
   ../mb cmd.nex >> run.log

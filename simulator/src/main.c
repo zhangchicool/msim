@@ -21,7 +21,7 @@ int main (int argc, char *argv[]) {
     char  *cor_file = NULL;
     double *cor_mat = NULL;  // correlation matrix
     /* discrete chars (binary) */
-    int    n_disc = 0, n_part_d, n_corr;
+    int    n_disc = 0, n_part_d, n_state;
     double rate_d, var_d, p_mis_d;
     double a_pi = -1.0;   // Dirichlet alpha for state freqs; <0 = equal
     double a_ex =  1.0;   // Dirichlet alpha for exchangeable rates in Q
@@ -48,7 +48,7 @@ int main (int argc, char *argv[]) {
                 break;
             case 'd':  // discrete chars
                 if (sscanf(optarg, "%d %d %d %lf %lf %lf",
-                           &n_disc, &n_part_d, &n_corr, &rate_d, &var_d, &p_mis_d) != 6) {
+                           &n_disc, &n_part_d, &n_state, &rate_d, &var_d, &p_mis_d) != 6) {
                     printf("Error: -d expects 6 values:'nChar nPart nCorr cRate rrVar pMiss'\n");
                     exit(1);
                 }
@@ -99,12 +99,16 @@ int main (int argc, char *argv[]) {
         printf("Warning: -R given but no continuous characters (-c); ignored.\n");
 
     if (n_disc > 0) {
-        if (n_corr == 2)
+        if (n_state == -2)
             printf("%d double-correlated discrete characters\n",  n_disc);
-        else if (n_corr == 3)
+        else if (n_state == -3)
             printf("%d triple-correlated discrete characters\n",  n_disc);
-        else
-            printf("%d independent binary discrete characters\n", n_disc);
+        else if (n_state >= 2 && n_state <= 10)
+            printf("%d independent %d-state discrete characters\n", n_disc, n_state);
+        else {
+            printf("Error: unsupported discrete character state %d\n", n_state);
+            exit(1);
+        }
     }
 
     /* start simulation */    
@@ -127,7 +131,7 @@ int main (int argc, char *argv[]) {
         simulateCont(tree, n_cont, cor_mat);
 
         /* simulate discrete characters */
-        simulateDisc(tree, n_disc, n_corr, a_pi, a_ex);
+        simulateDisc(tree, n_disc, n_state, a_pi, a_ex);
         
         /* write to file */
         writeMrBayesCmd(output, tree, p_mis_c, p_mis_d);
@@ -150,13 +154,15 @@ void helpMsg(void) {
     printf("  -i <file>  input tree file (Newick)\n");
     printf("  -o <file>  output file (NEXUS/MrBayes)\n");
     printf("  -c \"nChar nPart cRate rrVar pMiss\"       (continuous characters)\n");
-    printf("  -d \"nChar nPart nCorr cRate rrVar pMiss\" (binary discrete characters)\n");
+    printf("  -d \"nChar nPart nState cRate rrVar pMiss\" (discrete characters)\n");
     printf("      nChar : number of characters\n");
     printf("      nPart : number of partitions (shared rate within, independent across)\n");
     printf("      cRate : base evolutionary (clock) rate\n");
     printf("      rrVar : relative (clock) rate variance (0 = strict clock)\n");
-    printf("      nCorr : correlation group size for binary discrete characters:\n");
-    printf("              0/1=independent, 2=doublet, 3=triplet\n");
+    printf("      nState: character type for discrete characters:\n");
+    printf("              -2 = doublet binary-state correlated;\n");
+    printf("              -3 = triplet binary-state correlated;\n");
+    printf("              2-10 = k-state independent\n");
     printf("      pMiss : proportion of (randomly) missing data\n");
     printf("  -R <file>  nChar*nChar correlation matrix for continuous characters\n");
     printf("  -e <alpha> Dirichlet alpha for exchangeable rates in Q for discrete characters\n");

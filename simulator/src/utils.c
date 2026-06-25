@@ -8,7 +8,7 @@ static unsigned int z_rndu = 1234567;
 
 void setSeed(int seed) {
     if (seed <= 0)
-        z_rndu = (unsigned int)(2* (int)time(NULL) + 1);
+        z_rndu = (unsigned int)time(NULL);
     else
         z_rndu = (unsigned int)seed;
     printf("seed: %u\n", z_rndu);

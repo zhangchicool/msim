@@ -11,7 +11,7 @@ do
   
   # generate the data 
   Rscript ../cor_mat.R 100 10 1.0 >> run.log
-  ../msim -i bd.tre -o data.nex -c "100  1  1.0 0.0 0.5" -R cor_mat.txt -d "100  1 2  1.0 0.0 0.5" -f 1.0 >> run.log
+  ../msim -i bd.tre -o data.nex -c "100  1  1.0 0.0 0.5" -R cor_mat.txt -d "100  1 -2 1.0 0.0 0.5" -f 1.0 >> run.log
   
   # run mrbayes to infer the parameters
   ../mb cmd.nex >> run.log

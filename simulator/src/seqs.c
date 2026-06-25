@@ -186,15 +186,15 @@ void simDiscTrPb(pTreeNode p, double base, int pos, int k, double *pi) {
 void simulateDisc(pPhyTree tree, int len, int size, double aD, double aG) {
     /* simulate discrete characters (binary for now) given the tree;
        use GTR-like model for each group of correlated characters */
-    int i, j, l, useTrProb = 1;
-    double sum, pi[8]={0}, e[12]={0}, Q[8][8]={{0}};
+    int i, j, l;
+    double sum, pi[10]={0}, e[12]={0}, Q[8][8]={{0}};
     
     if (len <= 0) return;
 
-    allocDisc(tree->root, len+size);
+    allocDisc(tree->root, len + (size < 0 ? -size : 0));
     tree->ndisc = len;
     
-    if (size == 2) {
+    if (size == -2) {
         /* simulate double-correlated characters
              [. a b 0][pi_1 0    0   0 ]
          Q = [a . 0 c][ 0  pi_2  0   0 ]
@@ -259,7 +259,7 @@ void simulateDisc(pPhyTree tree, int len, int size, double aD, double aG) {
                      isConstChar(tree->tips, tree->ntips, l+1));
         }
     }
-    else if (size == 3) {
+    else if (size == -3) {
         /* simulate triple-correlated characters
              [. a b 0 i 0 0 0][pi_1 0   0   0    0   0   0   0 ]
              [a . 0 c 0 j 0 0][ 0  pi_2 0   0    0   0   0   0 ]
@@ -362,18 +362,13 @@ void simulateDisc(pPhyTree tree, int len, int size, double aD, double aG) {
                      isConstChar(tree->tips, tree->ntips, l+2));
         }
     }
-    else {
-        /* simulate independent binary characters */
+    else  //if (size >= 2 && size <= 10) 
+    {
+        /* simulate independent k-state characters */
         for (l = 0; l < len; l++) {
-            baseFreq(2, aD, pi);
-            /* set up the Q matrix (average rate = 1.0) for the jump-chain path */
-            Q[0][0] = -0.5/pi[0]; Q[0][1] =  0.5/pi[0];
-            Q[1][0] =  0.5/pi[1]; Q[1][1] = -0.5/pi[1];
+            baseFreq(size, aD, pi);
             do {
-                if (useTrProb)
-                    simDiscTrPb(tree->root, tree->base_d, l, 2, pi);
-                else
-                    simDiscJump(tree->root, tree->base_d, l, 2, pi, Q);
+                simDiscTrPb(tree->root, tree->base_d, l, size, pi);
             } while (isConstChar(tree->tips, tree->ntips, l));
         }
     }
