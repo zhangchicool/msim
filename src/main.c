@@ -10,6 +10,7 @@
 
 void helpMsg(void);
 void readCorrMatrix(const char *path, double *R, int n);
+void readQMatrix(const char *path, double *Q, int n);
 
 int main (int argc, char *argv[]) {
     FILE   *input = NULL, *output = NULL;
@@ -20,14 +21,16 @@ int main (int argc, char *argv[]) {
     double rate_c, var_c, p_mis_c;
     char  *cor_file = NULL;
     double *cor_mat = NULL;  // correlation matrix
-    /* discrete chars (binary) */
+    /* discrete chars */
     int    n_disc = 0, n_part_d, n_state;
     double rate_d, var_d, p_mis_d;
     double a_pi = -1.0;   // Dirichlet alpha for state freqs; <0 = equal
     double a_ex =  1.0;   // Dirichlet alpha for exchangeable rates in Q
+    char  *Q_file = NULL;
+    double *user_Q = NULL;  // user-defined Q matrix
     
     /* parse arguments */
-    while ((c = getopt(argc, argv, "hi:o:c:d:e:f:R:s:")) != -1)
+    while ((c = getopt(argc, argv, "hi:o:c:d:e:f:Q:R:s:")) != -1)
     {
         switch(c) {
             case 'h':
@@ -58,6 +61,9 @@ int main (int argc, char *argv[]) {
                 break;
             case 'f':  // Dirichlet alpha for state frequencies
                 a_pi = atof(optarg);
+                break;
+            case 'Q':  // user Q matrix file for discrete characters
+                Q_file = optarg;
                 break;
             case 'R':  // correlation matrix file for continuous traits
                 cor_file = optarg;
@@ -109,7 +115,19 @@ int main (int argc, char *argv[]) {
             printf("Error: unsupported discrete character state %d\n", n_state);
             exit(1);
         }
-    }
+
+        if (Q_file != NULL) {
+            int dim = (n_state == -2) ? 4 : (n_state == -3) ? 8 : n_state;
+            user_Q = (double *)calloc(dim * dim, sizeof(double));
+            if (!user_Q) {
+                printf("Failed to allocate Q matrix\n");
+                exit(1);
+            }
+            readQMatrix(Q_file, user_Q, dim);
+            printf("  with user-defined Q matrix read from '%s'\n", Q_file);
+        }
+    } else if (Q_file != NULL)
+        printf("Warning: -Q given but no discrete characters (-d); ignored.\n");
 
     /* start simulation */    
     setSeed(seed);
@@ -131,7 +149,7 @@ int main (int argc, char *argv[]) {
         simulateCont(tree, n_cont, cor_mat);
 
         /* simulate discrete characters */
-        simulateDisc(tree, n_disc, n_state, a_pi, a_ex);
+        simulateDisc(tree, n_disc, n_state, a_pi, a_ex, user_Q);
         
         /* write to file */
         writeMrBayesCmd(output, tree, p_mis_c, p_mis_d);
@@ -143,6 +161,7 @@ int main (int argc, char *argv[]) {
     fclose(input);
     fclose(output);
     if (cor_mat) free(cor_mat);
+    if (user_Q)  free(user_Q);
     
     printf("Done!\n");
     return 0;
@@ -153,20 +172,23 @@ void helpMsg(void) {
     printf("Usage: ./msim -i <input> -o <output> [options]\n");
     printf("  -i <file>  input tree file (Newick)\n");
     printf("  -o <file>  output file (NEXUS/MrBayes)\n");
-    printf("  -c \"nChar nPart cRate rrVar pMiss\"       (continuous characters)\n");
+    printf("  -c \"nChar nPart cRate rrVar pMiss\"      (continuous characters)\n");
     printf("  -d \"nChar nPart nState cRate rrVar pMiss\" (discrete characters)\n");
     printf("      nChar : number of characters\n");
     printf("      nPart : number of partitions (shared rate within, independent across)\n");
     printf("      cRate : base evolutionary (clock) rate\n");
     printf("      rrVar : relative (clock) rate variance (0 = strict clock)\n");
-    printf("      nState: character type for discrete characters:\n");
+    printf("      nState: type or number of states for discrete characters:\n");
     printf("              -2 = doublet binary-state correlated;\n");
     printf("              -3 = triplet binary-state correlated;\n");
     printf("              2-10 = k-state independent\n");
     printf("      pMiss : proportion of (randomly) missing data\n");
-    printf("  -R <file>  nChar*nChar correlation matrix for continuous characters\n");
-    printf("  -e <alpha> Dirichlet alpha for exchangeable rates in Q for discrete characters\n");
+    printf("  -e <alpha> Dirichlet alpha for exchangeable rates in Q (default: 1.0)\n");
     printf("  -f <alpha> Dirichlet alpha for state frequencies in Q (default: <0 = equal)\n");
+    printf("  -Q <file>  user-defined Q matrix for discrete characters, overrides -e/-f\n");
+    printf("             size is 4*4 if nState=-2, 8*8 if nState=-3, else nState*nState;\n");
+    printf("             (need not be normalized, rescaled to unit mean rate in code)\n");
+    printf("  -R <file>  nChar*nChar correlation matrix for continuous characters\n");
     printf("  -s <int>   random number seed (default: time-based)\n");
     printf("  -h         print this help message and exit\n");
 }
@@ -208,4 +230,33 @@ void readCorrMatrix(const char *path, double *R, int n)
             }
         }
     }
+}
+
+/* read a n*n user-defined Q matrix (rate matrix) from a whitespace-delimited
+   text file; diagonal values are ignored and recomputed, and the matrix is
+   rescaled to a unit mean rate elsewhere (in simulateDisc) */
+void readQMatrix(const char *path, double *Q, int n)
+{
+    int i, j;
+    FILE *fp = fopen(path, "r");
+    if (!fp) {
+        printf("Error: cannot open Q matrix file '%s'\n", path);
+        exit(1);
+    }
+    for (i = 0; i < n; i++)
+        for (j = 0; j < n; j++)
+            if (fscanf(fp, "%lf", &Q[i * n + j]) != 1) {
+                printf("Error: expected %d*%d = %d values in '%s'\n",
+                       n, n, n * n, path);
+                exit(1);
+            }
+    fclose(fp);
+    /* basic validation: off-diagonal rates must be non-negative */
+    for (i = 0; i < n; i++)
+        for (j = 0; j < n; j++)
+            if (i != j && Q[i * n + j] < 0.0) {
+                printf("Error: off-diagonal element [%d][%d] = %g must be >= 0\n",
+                       i, j, Q[i * n + j]);
+                exit(1);
+            }
 }

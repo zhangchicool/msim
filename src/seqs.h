@@ -4,6 +4,6 @@
 #include "tree.h"
 
 void simulateCont(pPhyTree tree, int len, double *R);
-void simulateDisc(pPhyTree tree, int len, int size, double aD, double aG);
+void simulateDisc(pPhyTree tree, int len, int size, double aD, double aG, double *userQ);
 
 #endif
