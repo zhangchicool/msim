@@ -1,9 +1,46 @@
 #include "output.h"
 #include "utils.h"
+#include <math.h>
+
+/* rescale each continuous character (column) across tips:
+   scale = 1: (x - min) / (max - min), so values lie in [0,1];
+   scale = 2: (x - mean) / sd, with the sample standard deviation (n-1) */
+static void scaleContChars(pPhyTree tree, int scale) {
+    int i, j;
+    double lo, hi, mean, sd, shift, divisor;
+
+    if (scale != 1 && scale != 2)  return;
+
+    int n = tree->ntips;
+    for (j = 0; j < tree->ncont; j++) {
+        lo = hi = mean = tree->tips[0]->char_c[j];
+        for (i = 1; i < n; i++) {
+            double x = tree->tips[i]->char_c[j];
+            if (x < lo)  lo = x;
+            if (x > hi)  hi = x;
+            mean += x;
+        }
+        mean /= n;
+        if (scale == 1) {
+            shift = lo;
+            divisor = hi - lo;
+        } else {
+            for (sd = 0.0, i = 0; i < n; i++)
+                sd += (tree->tips[i]->char_c[j] - mean) * (tree->tips[i]->char_c[j] - mean);
+            shift = mean;
+            divisor = sqrt(sd / (n - 1));
+        }
+        for (i = 0; i < n; i++)
+            tree->tips[i]->char_c[j] = (divisor > 0.0) ?
+                (tree->tips[i]->char_c[j] - shift) / divisor : 0.0;
+    }
+}
 
 /* NEXUS file for MrBayes */
-void writeMrBayesCmd(FILE* fp, pPhyTree tree, double p_mis_c, double p_mis_d) {
+void writeMrBayesCmd(FILE* fp, pPhyTree tree, double p_mis_c, double p_mis_d, int scale) {
     int i, j;
+
+    scaleContChars(tree, scale);
 
     fprintf(fp, "#NEXUS\n");
     fprintf(fp, "Begin data;\n");

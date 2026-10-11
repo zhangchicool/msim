@@ -17,7 +17,7 @@ int main (int argc, char *argv[]) {
     pPhyTree tree;
     int    c, seed = -1;
     /* continuous chars */
-    int    n_cont = 0, n_part_c;
+    int    n_cont = 0, n_part_c, scale_c;
     double rate_c, var_c, p_mis_c;
     char  *cor_file = NULL;
     double *cor_mat = NULL;  // correlation matrix
@@ -43,9 +43,9 @@ int main (int argc, char *argv[]) {
                 output = fopen(optarg, "w");
                 break;
             case 'c':  // continuous chars
-                if (sscanf(optarg, "%d %d %lf %lf %lf",
-                           &n_cont, &n_part_c, &rate_c, &var_c, &p_mis_c) != 5) {
-                    printf("Error: -c expects 5 values:'nChar nPart cRate rrVar pMiss'\n");
+                if (sscanf(optarg, "%d %d %d %lf %lf %lf", &n_cont, &n_part_c,
+                           &scale_c, &rate_c, &var_c, &p_mis_c) != 6) {
+                    printf("Error: -c expects 6 values:'nChar nPart scale cRate rrVar pMiss'\n");
                     exit(1);
                 }
                 break;
@@ -152,7 +152,7 @@ int main (int argc, char *argv[]) {
         simulateDisc(tree, n_disc, n_state, a_pi, a_ex, user_Q);
         
         /* write to file */
-        writeMrBayesCmd(output, tree, p_mis_c, p_mis_d);
+        writeMrBayesCmd(output, tree, p_mis_c, p_mis_d, scale_c);
         
         /* free memory of trees */
         freeTree(tree);
@@ -172,12 +172,16 @@ void helpMsg(void) {
     printf("Usage: ./msim -i <input> -o <output> [options]\n");
     printf("  -i <file>  input tree file (Newick)\n");
     printf("  -o <file>  output file (NEXUS/MrBayes)\n");
-    printf("  -c \"nChar nPart cRate rrVar pMiss\"      (continuous characters)\n");
-    printf("  -d \"nChar nPart nState cRate rrVar pMiss\" (discrete characters)\n");
+    printf("  -c \"nChar nPart scale  alpha cRate rrVar pMiss\" (continuous characters)\n");
+    printf("  -d \"nChar nPart nState alpha cRate rrVar pMiss\" (discrete characters)\n");
     printf("      nChar : number of characters\n");
     printf("      nPart : number of partitions (shared rate within, independent across)\n");
     printf("      cRate : base evolutionary (clock) rate\n");
     printf("      rrVar : relative (clock) rate variance (0 = strict clock)\n");
+    printf("      scale : scaling of continuous characters in the output matrix:\n");
+//  printf("              other = unscaled;\n");
+    printf("              1 = normalized to [0,1] (per character);\n");
+    printf("              2 = standardized (subtract mean, divide by sd)\n");
     printf("      nState: type or number of states for discrete characters:\n");
     printf("              -2 = doublet binary-state correlated;\n");
     printf("              -3 = triplet binary-state correlated;\n");
