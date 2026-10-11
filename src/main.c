@@ -181,9 +181,9 @@ void helpMsg(void) {
     printf("      cRate : base evolutionary (clock) rate\n");
     printf("      rrVar : relative (clock) rate variance (0 = strict clock) among branches\n");
     printf("      scale : scaling of continuous characters in the output matrix:\n");
-//  printf("              other = unscaled;\n");
     printf("              1 = normalized to [0,1] (per character);\n");
     printf("              2 = standardized (subtract mean, divide by sd)\n");
+    printf("              other = unscaled;\n");
     printf("      nState: type or number of states for discrete characters:\n");
     printf("              -2 = doublet binary-state correlated;\n");
     printf("              -3 = triplet binary-state correlated;\n");
