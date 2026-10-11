@@ -176,10 +176,6 @@ void helpMsg(void) {
     printf("  -d \"nChar nPart nState alpha cRate rrVar pMiss\" (discrete characters)\n");
     printf("      nChar : number of characters\n");
     printf("      nPart : number of partitions (shared rate within, independent across)\n");
-    printf("      alpha : shape of gamma(alpha, alpha) for relative rate variation across\n");
-    printf("              characters (0 = no rate variation)\n");
-    printf("      cRate : base evolutionary (clock) rate\n");
-    printf("      rrVar : relative (clock) rate variance (0 = strict clock) among branches\n");
     printf("      scale : scaling of continuous characters in the output matrix:\n");
     printf("              1 = normalized to [0,1] (per character);\n");
     printf("              2 = standardized (subtract mean, divide by sd)\n");
@@ -188,6 +184,11 @@ void helpMsg(void) {
     printf("              -2 = doublet binary-state correlated;\n");
     printf("              -3 = triplet binary-state correlated;\n");
     printf("              2-10 = k-state independent\n");
+    printf("      alpha : shape of gamma(alpha, alpha) for relative rate variation across\n");
+    printf("              characters (0 = no rate variation)\n");
+    printf("      cRate : base evolutionary (clock) rate\n");
+    printf("      rrVar : variance of lognormal distributed relative (clock) rate among\n");
+    printf("              branches (0 = strict clock)\n");
     printf("      pMiss : proportion of (randomly) missing data\n");
     printf("  -e <alpha> Dirichlet alpha for exchangeable rates in Q (default: 1.0)\n");
     printf("  -f <alpha> Dirichlet alpha for state frequencies in Q (default: <0 = equal)\n");
