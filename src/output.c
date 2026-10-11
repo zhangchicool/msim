@@ -2,9 +2,11 @@
 #include "utils.h"
 #include <math.h>
 
-/* rescale each continuous character (column) across tips:
+/* rescale each continuous character (column) across tips;
+   other values of 'scale' leave the data unscaled:
    scale = 1: (x - min) / (max - min), so values lie in [0,1];
-   scale = 2: (x - mean) / sd, with the sample standard deviation (n-1) */
+   scale = 2: (x - mean) / sd, with the sample standard deviation (n-1);
+   a constant column (zero range or sd) is set to 0 */
 static void scaleContChars(pPhyTree tree, int scale) {
     int i, j;
     double lo, hi, mean, sd, shift, divisor;

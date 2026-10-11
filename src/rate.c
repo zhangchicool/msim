@@ -23,8 +23,9 @@ void allocRates(pTreeNode p, int nc, int nd) {
    continuous chars use 'basec' as base rate and 'rvarc' as lognormal variance;
      discrete chars use 'based' as base rate and 'rvard' as lognormal variance;
    variance is shared within each partition, independent across partitions;
-   in addition, if 'alpha' > 0, each char gets a relative rate from gamma(alpha, alpha)
-   (mean 1) applied to all branches */
+   in addition, if 'alphac' ('alphad') > 0, each continuous (discrete) char gets
+   a relative rate from gamma(alpha, alpha) (mean 1), drawn once per data type
+   and multiplied to all branches of the tree */
 void simulateRates(pPhyTree tree,
                    int nc, int pc, double alphac, double basec, double rvarc,
                    int nd, int pd, double alphad, double based, double rvard) {
