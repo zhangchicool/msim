@@ -111,7 +111,8 @@ void writeMrBayesCmd(FILE* fp, pPhyTree tree, double p_mis_c, double p_mis_d, in
     }
 
     fprintf(fp, "  ;\nEnd;\n\n");
-    
+
+    // fprintf(fp, "[\n");  // comment out the following block if needed
     fprintf(fp, "Begin trees;\n");
     fprintf(fp, "  tree myrooted=[&R]");
     writeRootedTree(fp, tree->root);
@@ -128,4 +129,5 @@ void writeMrBayesCmd(FILE* fp, pPhyTree tree, double p_mis_c, double p_mis_d, in
     }
     // fprintf(fp, "  prset nodeagepr=calibrated;\n");
     fprintf(fp, "End;\n");
+    // fprintf(fp, "]\n");  // end of comment block
 }
