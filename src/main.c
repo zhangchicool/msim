@@ -18,12 +18,12 @@ int main (int argc, char *argv[]) {
     int    c, seed = -1;
     /* continuous chars */
     int    n_cont = 0, n_part_c, scale_c;
-    double rate_c, var_c, p_mis_c;
+    double alpha_c, rate_c, var_c, p_mis_c;
     char  *cor_file = NULL;
     double *cor_mat = NULL;  // correlation matrix
     /* discrete chars */
     int    n_disc = 0, n_part_d, n_state;
-    double rate_d, var_d, p_mis_d;
+    double alpha_d, rate_d, var_d, p_mis_d;
     double a_pi = -1.0;   // Dirichlet alpha for state freqs; <0 = equal
     double a_ex =  1.0;   // Dirichlet alpha for exchangeable rates in Q
     char  *Q_file = NULL;
@@ -43,16 +43,16 @@ int main (int argc, char *argv[]) {
                 output = fopen(optarg, "w");
                 break;
             case 'c':  // continuous chars
-                if (sscanf(optarg, "%d %d %d %lf %lf %lf", &n_cont, &n_part_c,
-                           &scale_c, &rate_c, &var_c, &p_mis_c) != 6) {
-                    printf("Error: -c expects 6 values:'nChar nPart scale cRate rrVar pMiss'\n");
+                if (sscanf(optarg, "%d %d %d %lf %lf %lf %lf", &n_cont, &n_part_c,
+                           &scale_c, &alpha_c, &rate_c, &var_c, &p_mis_c) != 7) {
+                    printf("Error: -c expects 7 values:'nChar nPart scale alpha cRate rrVar pMiss'\n");
                     exit(1);
                 }
                 break;
             case 'd':  // discrete chars
-                if (sscanf(optarg, "%d %d %d %lf %lf %lf",
-                           &n_disc, &n_part_d, &n_state, &rate_d, &var_d, &p_mis_d) != 6) {
-                    printf("Error: -d expects 6 values:'nChar nPart nCorr cRate rrVar pMiss'\n");
+                if (sscanf(optarg, "%d %d %d %lf %lf %lf %lf",
+                           &n_disc, &n_part_d, &n_state, &alpha_d, &rate_d, &var_d, &p_mis_d) != 7) {
+                    printf("Error: -d expects 7 values:'nChar nPart nState alpha cRate rrVar pMiss'\n");
                     exit(1);
                 }
                 break;
@@ -142,8 +142,8 @@ int main (int argc, char *argv[]) {
         showTreeInfo(stdout, tree);
 
         /* simulate rates on tree */
-        simulateRates(tree, n_cont, n_part_c, rate_c, var_c,
-                            n_disc, n_part_d, rate_d, var_d);
+        simulateRates(tree, n_cont, n_part_c, alpha_c, rate_c, var_c,
+                            n_disc, n_part_d, alpha_d, rate_d, var_d);
         
         /* simulate continuous characters */
         simulateCont(tree, n_cont, cor_mat);
@@ -176,8 +176,10 @@ void helpMsg(void) {
     printf("  -d \"nChar nPart nState alpha cRate rrVar pMiss\" (discrete characters)\n");
     printf("      nChar : number of characters\n");
     printf("      nPart : number of partitions (shared rate within, independent across)\n");
+    printf("      alpha : shape of gamma(alpha, alpha) for relative rate variation across\n");
+    printf("              characters (0 = no rate variation)\n");
     printf("      cRate : base evolutionary (clock) rate\n");
-    printf("      rrVar : relative (clock) rate variance (0 = strict clock)\n");
+    printf("      rrVar : relative (clock) rate variance (0 = strict clock) among branches\n");
     printf("      scale : scaling of continuous characters in the output matrix:\n");
 //  printf("              other = unscaled;\n");
     printf("              1 = normalized to [0,1] (per character);\n");

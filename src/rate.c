@@ -22,15 +22,37 @@ void allocRates(pTreeNode p, int nc, int nd) {
 /* simulate branch rates under the given clock model;
    continuous chars use 'basec' as base rate and 'rvarc' as lognormal variance;
      discrete chars use 'based' as base rate and 'rvard' as lognormal variance;
-   variance is shared within each partition, independent across partitions */
+   variance is shared within each partition, independent across partitions;
+   in addition, if 'alpha' > 0, each char gets a relative rate from gamma(alpha, alpha)
+   (mean 1) applied to all branches */
 void simulateRates(pPhyTree tree,
-                   int nc, int pc, double basec, double rvarc,
-                   int nd, int pd, double based, double rvard) {
+                   int nc, int pc, double alphac, double basec, double rvarc,
+                   int nd, int pd, double alphad, double based, double rvard) {
     int  i, l, n, m;
     pTreeNode p;
     double mu, sigma, rate;
+    double *site_c = NULL, *site_d = NULL;
 
     if (nc <= 0 && nd <= 0) return;
+
+    if (nc > 0 && alphac > 0.0) {
+        site_c = (double *)malloc(nc * sizeof(double));
+        if (site_c == NULL) {
+            printf("Failed to allocate character rates.\n");
+            exit(1);
+        }
+        for (l = 0; l < nc; l++)
+            site_c[l] = rndGamma(alphac, alphac);
+    }
+    if (nd > 0 && alphad > 0.0) {
+        site_d = (double *)malloc(nd * sizeof(double));
+        if (site_d == NULL) {
+            printf("Failed to allocate character rates.\n");
+            exit(1);
+        }
+        for (l = 0; l < nd; l++)
+            site_d[l] = rndGamma(alphad, alphad);
+    }
 
     tree->base_c = basec;
     tree->base_d = based;
@@ -57,6 +79,9 @@ void simulateRates(pPhyTree tree,
                 for (l = 0; l < nc; l++)
                     p->rate_c[l] = 1.0;
             }
+            if (site_c)
+                for (l = 0; l < nc; l++)
+                    p->rate_c[l] *= site_c[l];
         }
 
         /* discrete rates: one lognormal draw per partition */
@@ -75,6 +100,12 @@ void simulateRates(pPhyTree tree,
                 for (l = 0; l < nd; l++)
                     p->rate_d[l] = 1.0;
             }
+            if (site_d)
+                for (l = 0; l < nd; l++)
+                    p->rate_d[l] *= site_d[l];
         }
     }
+
+    free(site_c);
+    free(site_d);
 }
