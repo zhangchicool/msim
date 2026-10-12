@@ -7,7 +7,7 @@
 Paleontology and Paleoanthropology, Chinese Academy of Sciences, Beijing 100044, China  
 <sup>2</sup> University of Chinese Academy of Sciences, Beijing 101408, China
 
-**Keywords:** morphology, simulation
+**Keywords:** Brownian motion, correlated characters, Markov chain, rate heterogeneity, simulation
 
 **Corresponding author:** Chi Zhang  
 **Email:** zhangchi@ivpp.ac.cn
