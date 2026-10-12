@@ -15,13 +15,51 @@ Paleontology and Paleoanthropology, Chinese Academy of Sciences, Beijing 100044,
 
 ## Introduction
 
-Simulation is usually used to validate the usability about the new theory or program as well as to
-compare different methods especially evaluate their robustness under violated assumptions. There are
-many well-established models used to analyse the molecular phylogeny, however, it is still limited
-for morphological data. For method designers, it is useful to verify their theories and models under
-complex simulations.
+Simulation is a central tool in the development of phylogenetic methods. Data generated on known
+trees under known parameters allow developers to validate the implementation of new models and
+algorithms, to compare the accuracy and precision of competing methods, and to assess how robust
+these methods are when their assumptions are violated. For molecular sequences, mature simulators
+such as Seq-Gen (Rambaut and Grassly 1997) and INDELible (Fletcher and Yang 2009) have long
+supported such studies, and the models of sequence evolution that they implement are well
+established.
 
+Morphological characters play an increasingly important role in phylogenetics. They are the only
+source of phylogenetic information for most fossil taxa, and they make it possible to place fossils
+in phylogenies and to date trees using total-evidence approaches (Ronquist et al. 2012b; Zhang et
+al. 2016). Discrete morphological characters are usually analysed under the Mk model and its
+variants (Lewis 2001; Wright 2019), and continuous characters under Brownian motion (Felsenstein
+1973; Parins-Fukuchi 2018; Álvarez-Carretero et al. 2019). Simulation studies have been instrumental
+in comparing likelihood-based and parsimony methods for morphological data (Wright and Hillis 2014;
+O'Reilly et al. 2016; Goloboff et al. 2018), but models of morphological evolution remain much
+simpler than those for molecular data, and their performance is less well understood.
 
+Morphological data sets differ from molecular alignments in several ways that matter for simulation.
+First, characters are often not independent: they are coded from structures that share developmental
+and functional pathways, which leads to correlated evolution among discrete characters and to
+integration among continuous characters (Klingenberg 2008; Liu and Zhang 2026). Second, evolutionary
+rates vary substantially among characters and among lineages (Harrison and Larsson 2015; Goloboff et
+al. 202?), and different groups of characters may follow different rate patterns. Third, 
+morphological matrices usually include only characters that are variable among the sampled taxa
+(Lewis 2001),  contain much more missing data for fossil taxa than for extant taxa, and occationally
+combine discrete and continuous characters.
+General-purpose tools such as phytools (Revell 2012), geiger (Pennell et al. 2014) and
+RevBayes (Höhna et al. 2016), as well as the recent R package MorphSim (Mulvey et al. 2026), can
+simulate morphological characters, but they typically focus on a single data type or require users
+to script these features themselves. A simple, standalone simulator that generates realistic
+combined morphological data sets, ready for phylogenetic analysis, would therefore be useful.
+
+Here, we present `msim`, a simulator of discrete and continuous morphological characters along
+phylogenetic trees. Discrete characters evolve under continuous-time Markov models, with equal or
+randomly drawn state frequencies or with a user-defined rate matrix, and pairs or triplets of binary
+characters can evolve in a correlated manner. Continuous characters evolve under univariate or
+multivariate Brownian motion, with correlations specified by a user-supplied matrix.
+For both data types, rates can vary among characters and among branches, with branch rates shared
+within user-defined partitions. `msim` also introduces missing data at different levels in fossil
+and extant taxa, and writes the simulated matrix, the true tree and the fossil ages in a NEXUS file
+that can be analysed directly in MrBayes (Ronquist et al. 2012a). Because it is written in C and has
+no external dependencies, `msim` is fast and can be easily integrated into simulation pipelines. In
+the following sections, we describe the models implemented in `msim`, its command-line interface,
+and several examples of its use.
 
 ## Character generation models
 
@@ -209,7 +247,7 @@ gcc -o msim *.c -lm
 ```
 
 The program reads one or more rooted trees in Newick format and writes the simulated character
-matrix and trees in NEXUS format (Maddison et al. 1997) for MrBayes (Ronquist et al. 2012):
+matrix and trees in NEXUS format (Maddison et al. 1997) for MrBayes (Ronquist et al. 2012a):
 
 ```sh
 ./msim -i <input.tre> -o <output.nex> [options]
@@ -271,7 +309,7 @@ branch rates. The base rate is $\mu = 1$ per unit of branch length. There is no 
 characters ($\alpha = 0$) or among branches ($v = 0$), so the characters evolve under a strict
 clock. There is no missing data.
 
-### Case 2: 3-state ordered characters with variable rates
+### Case 2: 3-state ordered characters with variable rates among characters
 
 ```sh
 ./msim -i input.tre -o data.nex -d "20 1 3 0.8 1.0 0 0" -Q mat.txt
@@ -297,7 +335,7 @@ character, the relative rate multiplies the branch lengths across the whole tree
 rate stays at 1. Other settings are as in Case 1: a single rate partition, a strict clock, and no
 missing data.
 
-### Case 3: correlated binary characters evolving under heterogeneous rates
+### Case 3: correlated binary characters with heterogeneous clock rates
 
 ```sh
 ./msim -i input.tre -o data.nex -d "20 2 -2 0 1.0 4.0 0.5" -e 1.0 -f 1.0
@@ -337,7 +375,7 @@ starting from a value of 0 at the root. Because `-R` is not given, the character
 ($v = 0$), there is no rate variation among characters ($\alpha = 0$), and the base rate is
 $\mu = 1$. The simulated characters are unscaled (`scale` = 0) and there is no missing data.
 
-### Case 5: correlated continuous characters with heterogeneous rates
+### Case 5: correlated continuous characters with heterogeneous clock rates
 
 ```sh
 ./msim -i input.tre -o data.nex -c "20 2 1 0 1.0 4.0 0.3" -R cor.txt
@@ -390,10 +428,10 @@ by the 20 discrete characters (columns 21–40). It can be analysed directly in 
 data set (Figure 1).
 
 
-**Figure 1.** An outcome of the simulation of Case 6. (a) The true tree (rooted); (b) the simulated
-data in NEXUS format, containing both continuous and discrete characters; (c) the tree (unrooted)
-estimated with MrBayes.
-
+**Figure 1.** Example simulation for Case 6. (a) The true (rooted) tree used for the simulation;
+(b) the simulated data matrix in NEXUS format, containing both continuous and discrete characters;
+(c) the tree estimated from these data with MrBayes, which is unrooted because a non-clock analysis
+was preformed. The complete data set and commands are provided in the Supplementary Material.
 
 
 ## Discussion
@@ -419,10 +457,26 @@ of Molecular Evolution 17:368–376.
 
 Felsenstein J. 1985. Phylogenies and the comparative method. The American Naturalist 125:1–15.
 
+Fletcher W., Yang Z. 2009. INDELible: a flexible simulator of biological sequence evolution.
+Molecular Biology and Evolution 26:1879–1888.
+
 Gillespie D.T. 1977. Exact stochastic simulation of coupled chemical reactions. The Journal of
 Physical Chemistry 81:2340–2361.
 
+Goloboff P.A., Torres A., Arias J.S. 2018. Weighted parsimony outperforms other methods of
+phylogenetic inference under models appropriate for morphology. Cladistics 34:407–437.
+
+Harrison L.B., Larsson H.C.E. 2015. Among-character rate variation distributions in phylogenetic
+analysis of discrete morphological characters. Systematic Biology 64:307–324.
+
+Höhna S., Landis M.J., Heath T.A., Boussau B., Lartillot N., Moore B.R., Huelsenbeck J.P., Ronquist
+F. 2016. RevBayes: Bayesian phylogenetic inference using graphical models and an interactive
+model-specification language. Systematic Biology 65:726–736.
+
 Kelly F.P. 1979. Reversibility and stochastic networks. Chichester: Wiley.
+
+Klingenberg C.P. 2008. Morphological integration and developmental modularity. Annual Review of
+Ecology, Evolution, and Systematics 39:115–132.
 
 Lewandowski D., Kurowicka D., Joe H. 2009. Generating random correlation matrices based on vines and
 extended onion method. Journal of Multivariate Analysis 100:1989–2001.
@@ -436,67 +490,56 @@ morphological characters. Paleobiology 52:80–88.
 Maddison D.R., Swofford D.L., Maddison W.P. 1997. NEXUS: an extensible file format for systematic
 information. Systematic Biology 46:590–621.
 
+Mulvey L.P.A., Brandler T., Capobianco A., Warnock R.C.M., Barido-Sottani J. 2026. MorphSim: an R
+package for simulating discrete morphological data. Methods in Ecology and Evolution 17:2018–2027.
+
+O'Reilly J.E., Puttick M.N., Parry L., Tanner A.R., Tarver J.E., Fleming J., Pisani D., Donoghue
+P.C.J. 2016. Bayesian methods outperform parsimony but at the expense of precision in the estimation
+of phylogeny from discrete morphological data. Biology Letters 12:20160081.
+
 Pagel M. 1994. Detecting correlated evolution on phylogenies: a general method for the comparative
 analysis of discrete characters. Proceedings of the Royal Society B: Biological Sciences 255:37–45.
 
+Parins-Fukuchi C. 2018. Use of continuous traits can improve morphological phylogenetics. Systematic
+Biology 67:328–339.
+
+Pennell M.W., Eastman J.M., Slater G.J., Brown J.W., Uyeda J.C., FitzJohn R.G., Alfaro M.E., Harmon
+L.J. 2014. geiger v2.0: an expanded suite of methods for fitting macroevolutionary models to
+phylogenetic trees. Bioinformatics 30:2216–2218.
+
+Rambaut A., Grassly N.C. 1997. Seq-Gen: an application for the Monte Carlo simulation of DNA
+sequence evolution along phylogenetic trees. Computer Applications in the Biosciences 13:235–238.
+
 Rannala B., Yang Z. 2007. Inferring speciation times under an episodic molecular clock. Systematic
 Biology 56:453–466.
+
+Revell L.J. 2012. phytools: an R package for phylogenetic comparative biology (and other things).
+Methods in Ecology and Evolution 3:217–223.
 
 Revell L.J., Harmon L.J. 2008. Testing quantitative genetic hypotheses about the evolutionary rate
 matrix for continuous characters. Evolutionary Ecology Research 10:311–331.
 
 Ronquist F., Teslenko M., van der Mark P., Ayres D.L., Darling A., Höhna S., Larget B., Liu L.,
-Suchard M.A., Huelsenbeck J.P. 2012. MrBayes 3.2: efficient Bayesian phylogenetic inference and
+Suchard M.A., Huelsenbeck J.P. 2012a. MrBayes 3.2: efficient Bayesian phylogenetic inference and
 model choice across a large model space. Systematic Biology 61:539–542.
 
-Tucker L.R., Koopman R.F., Linn R.L. 1969. Evaluation of factor analytic research procedures by
-means of simulated correlation matrices. Psychometrika 34:421–459.
+Ronquist F., Klopfstein S., Vilhelmsen L., Schulmeister S., Murray D.L., Rasnitsyn A.P. 2012b. A
+total-evidence approach to dating with fossils, applied to the early radiation of the Hymenoptera.
+Systematic Biology 61:973–999.
 
 Tuffley C., Steel M. 1997. Links between maximum likelihood and maximum parsimony under a simple
 model of site substitution. Bulletin of Mathematical Biology 59:581–607.
+
+Wright A.M. 2019. A systematist's guide to estimating Bayesian phylogenies from morphological
+data. Insect Systematics and Diversity 3:2.
+
+Wright A.M., Hillis D.M. 2014. Bayesian analysis using a simple likelihood model outperforms
+parsimony for estimation of phylogeny from discrete morphological data. PLoS ONE 9:e109210.
 
 Yang Z. 1993. Maximum-likelihood estimation of phylogeny from DNA sequences when substitution rates
 differ over sites. Molecular Biology and Evolution 10:1396–1401.
 
 Yang Z. 2014. Molecular Evolution: A Statistical Approach. Oxford: Oxford University Press.
 
-### Suggested references for the Introduction and Discussion (not yet cited)
-
-Existing simulators, for comparison with `msim`:
-
-- Rambaut A., Grassly N.C. 1997. Seq-Gen: an application for the Monte Carlo simulation of DNA
-  sequence evolution along phylogenetic trees. Computer Applications in the Biosciences 13:235–238.
-- Fletcher W., Yang Z. 2009. INDELible: a flexible simulator of biological sequence evolution.
-  Molecular Biology and Evolution 26:1879–1888.
-- Revell L.J. 2012. phytools: an R package for phylogenetic comparative biology (and other things).
-  Methods in Ecology and Evolution 3:217–223.
-- Pennell M.W., Eastman J.M., Slater G.J., Brown J.W., Uyeda J.C., FitzJohn R.G., Alfaro M.E.,
-  Harmon L.J. 2014. geiger v2.0: an expanded suite of methods for fitting macroevolutionary models
-  to phylogenetic trees. Bioinformatics 30:2216–2218.
-- Höhna S., Landis M.J., Heath T.A., Boussau B., Lartillot N., Moore B.R., Huelsenbeck J.P.,
-  Ronquist F. 2016. RevBayes: Bayesian phylogenetic inference using graphical models and an
-  interactive model-specification language. Systematic Biology 65:726–736.
-
-Simulation studies of morphological phylogenetics:
-
-- Wright A.M., Hillis D.M. 2014. Bayesian analysis using a simple likelihood model outperforms
-  parsimony for estimation of phylogeny from discrete morphological data. PLoS ONE 9:e109210.
-- O'Reilly J.E., Puttick M.N., Parry L., Tanner A.R., Tarver J.E., Fleming J., Pisani D., Donoghue
-  P.C.J. 2016. Bayesian methods outperform parsimony but at the expense of precision in the
-  estimation of phylogeny from discrete morphological data. Biology Letters 12:20160081.
-- Goloboff P.A., Torres A., Arias J.S. 2018. Weighted parsimony outperforms other methods of
-  phylogenetic inference under models appropriate for morphology. Cladistics 34:407–437.
-- Parins-Fukuchi C. 2018. Use of continuous traits can improve morphological phylogenetics.
-  Systematic Biology 67:328–339.
-
-Morphological models, rate variation and fossils:
-
-- Harrison L.B., Larsson H.C.E. 2015. Among-character rate variation distributions in phylogenetic
-  analysis of discrete morphological characters. Systematic Biology 64:307–324.
-- Ronquist F., Klopfstein S., Vilhelmsen L., Schulmeister S., Murray D.L., Rasnitsyn A.P. 2012. A
-  total-evidence approach to dating with fossils, applied to the early radiation of the
-  Hymenoptera. Systematic Biology 61:973–999.
-- Zhang C., Stadler T., Klopfstein S., Heath T.A., Ronquist F. 2016. Total-evidence dating under the
-  fossilized birth–death process. Systematic Biology 65:228–249.
-- Wright A.M. 2019. A systematist's guide to estimating Bayesian phylogenies from morphological
-  data. Insect Systematics and Diversity 3:2.
+Zhang C., Stadler T., Klopfstein S., Heath T.A., Ronquist F. 2016. Total-evidence dating under the
+fossilized birth–death process. Systematic Biology 65:228–249.
