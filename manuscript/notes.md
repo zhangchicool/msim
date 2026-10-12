@@ -101,7 +101,7 @@ model.
 On a branch of length $t$, with base evolutionary rate $\mu$ and relative rate $r$ (§ Evolutionary
 rate heterogeneity), the transition probabilities are
 
-$$P_{ij}(r \mu t) = \pi_j + (\delta_{ij} - \pi_j) e^{-\beta r \mu t},$$
+$$P_{ij}(r \mu t) = \pi_j + (\delta_{ij} - \pi_j)\thinspace e^{-\beta r \mu t},$$
 
 where $\delta_{ij}$ is the Kronecker delta.
 
@@ -178,7 +178,7 @@ where $r_j$ is the relative rate of character $j$ on the branch.
 When characters are correlated, the $p$ characters evolve under multivariate BM (Revell and Harmon
 2008; Álvarez-Carretero et al. 2019) and are updated jointly on each branch:
 
-$$\mathbf{x}(d) \sim \mathcal{N}_p\bigl(\mathbf{x}(a), \mathbf{V}\bigr), \qquad V_{jl} = \sqrt{r_j r_l} \mu t R_{jl},$$
+$$\mathbf{x}(d) \sim \mathcal{N}_p\bigl(\mathbf{x}(a), \mathbf{V}\bigr), \qquad V_{jl} = \sqrt{r_j r_l}\thinspace \mu t R_{jl},$$
 
 where $\mathbf{R}$ is a $p \times p$ correlation matrix (symmetric and positive definite, with unit
 diagonal) describing the evolutionary correlations among characters. Each character thus retains its
@@ -235,7 +235,7 @@ In `msim`, setting $\alpha = 0$ switches off this component ($\gamma_j = 1$ for 
 In both character types, the relative rate $r_j$ multiplies the branch length. For discrete
 characters, the transition probability matrix on a branch becomes $\mathbf{P}(r_j \mu t)$; for
 continuous characters, the BM variance becomes $r_j \mu t$ for independent characters and
-$V_{jl} = \sqrt{r_j r_l} \mu t R_{jl}$ for correlated characters.
+$V_{jl} = \sqrt{r_j r_l}\thinspace \mu t R_{jl}$ for correlated characters.
 
 
 ## Command-line Arguments
