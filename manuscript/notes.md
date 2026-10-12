@@ -45,7 +45,7 @@ $$\mathbf{Q}_1 = \beta \begin{pmatrix}
 \pi_0  & \pi_1  & \cdot  & \cdots & \pi_{k-1} \\
 \vdots & \vdots & \vdots & \ddots & \vdots \\
 \pi_0  & \pi_1  & \pi_2  & \cdots & \cdot
-\end{pmatrix}$$
+\end{pmatrix},$$
 
 where rows and columns correspond to states $0, 1, \ldots, k-1$. That is, $q_{ij} = \beta \pi_j$ for
 $i \neq j$, and the diagonal entries $q_{ii} = -\sum_{j \neq i} q_{ij}$ make each row sum to zero.
@@ -83,7 +83,7 @@ $$\mathbf{Q}_2 = \begin{pmatrix}
 a\pi_{00} & \cdot     & 0         & c\pi_{11} \\
 b\pi_{00} & 0         & \cdot     & d\pi_{11} \\
 0         & c\pi_{01} & d\pi_{10} & \cdot
-\end{pmatrix}$$
+\end{pmatrix},$$
 
 where rows and columns correspond to states 00, 01, 10 and 11, $(a, b, c, d)$ are the
 exchangeability rates, and $(\pi_{00}, \pi_{01}, \pi_{10}, \pi_{11})$ are the stationary
