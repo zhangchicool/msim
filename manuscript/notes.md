@@ -294,8 +294,8 @@ other tips as extant taxa; an ultrametric tree therefore contains only extant ta
 file contains several trees, each tree is simulated in turn with the same settings, and a complete
 NEXUS data set is written for each tree to the same output file.
 
-The examples below use the time-based random seed (default); add `-s <int>` to the arguments to make
-a run reproducible.
+By default, `msim` uses a time-based random seed; add `-s <int>` to the arguments to make a
+simulation reproducible.
 
 ### Case 1: binary discrete characters evolving under a single rate
 
@@ -403,7 +403,8 @@ rescaling, values are randomly replaced by `?` with probability 0.3 for fossil t
 ```sh
 ./msim -i input.tre -o data.nex \
        -c "20  4  0 0.6 0.5 2.0 0.3" -R cor.txt \
-       -d "20 10 -2 1.0 1.0 4.0 0.5" -f 1.0
+       -d "20 10 -2 1.0 1.0 4.0 0.5" -f 1.0 \
+       -s 12345
 ```
 
 This command simulates a combined data matrix of 20 continuous and 20 discrete characters on the
@@ -425,7 +426,8 @@ distribution ($\alpha = 1$). Missing data are as in Case 3.
 
 The output is a single NEXUS file in which the 20 continuous characters (columns 1–20) are followed
 by the 20 discrete characters (columns 21–40). It can be analysed directly in MrBayes as a mixed
-data set (Figure 1).
+data set (Figure 1). A fixed seed (`-s 12345`) is used, so that the data set shown in Figure 1 can 
+be reproduced.
 
 
 **Figure 1.** Example simulation for Case 6. (a) The true (rooted) tree used for the simulation;
