@@ -77,7 +77,7 @@ Under a generalisation of the Felsenstein (1981) model, here termed the Fkv mode
 that only variable characters are retained), a character with $k$ states evolves as a CTMC with rate
 matrix
 
-$$\mathbf{Q}_1 = \beta \begin{pmatrix}
+$$\mathbf Q_1 = \beta \begin{pmatrix}
 \cdot  & \pi_1  & \pi_2  & \cdots & \pi_{k-1} \\
 \pi_0  & \cdot  & \pi_2  & \cdots & \pi_{k-1} \\
 \pi_0  & \pi_1  & \cdot  & \cdots & \pi_{k-1} \\
@@ -101,7 +101,7 @@ model.
 On a branch of length $t$, with base evolutionary rate $\mu$ and relative rate $r$ (§ Evolutionary
 rate heterogeneity), the transition probabilities are
 
-$$P_{ij}(r \mu t) = \pi_j + (\delta_{ij} - \pi_j)\,e^{-\beta r \mu t},$$
+$$P_{ij}(r \mu t) = \pi_j + (\delta_{ij} - \pi_j) e^{-\beta r \mu t},$$
 
 where $\delta_{ij}$ is the Kronecker delta.
 
@@ -113,10 +113,10 @@ heterogeneity across characters.
 
 To model pairs of binary characters whose evolution is correlated, we use a 4-state CTMC in which
 the states correspond to the four combinations of two binary characters (00, 01, 10, 11) (Liu and
-Zhang 2026). The rate matrix $\mathbf{Q}_2$ allows transitions only between states that differ in
+Zhang 2026). The rate matrix $\mathbf Q_2$ allows transitions only between states that differ in
 exactly one binary digit, so that only one character changes at a time:
 
-$$\mathbf{Q}_2 = \begin{pmatrix}
+$$\mathbf Q_2 = \begin{pmatrix}
 \cdot     & a\pi_{01} & b\pi_{10} & 0 \\
 a\pi_{00} & \cdot     & 0         & c\pi_{11} \\
 b\pi_{00} & 0         & \cdot     & d\pi_{11} \\
@@ -127,10 +127,10 @@ where rows and columns correspond to states 00, 01, 10 and 11, $(a, b, c, d)$ ar
 exchangeability rates, and $(\pi_{00}, \pi_{01}, \pi_{10}, \pi_{11})$ are the stationary
 frequencies. As before, the diagonal entries make each row sum to zero.
 
-$\mathbf{Q}_2$ is a time-reversible special case of the dependent model of Pagel (1994), obtained by
+$\mathbf Q_2$ is a time-reversible special case of the dependent model of Pagel (1994), obtained by
 imposing a single constraint on Pagel's eight free transition rates:
 
-$$q_{00 \to 01}\, q_{01 \to 11}\, q_{11 \to 10}\, q_{10 \to 00} = q_{00 \to 10}\, q_{10 \to 11}\, q_{11 \to 01}\, q_{01 \to 00},$$
+$$q_{00 \to 01} q_{01 \to 11} q_{11 \to 10} q_{10 \to 00} = q_{00 \to 10} q_{10 \to 11} q_{11 \to 01} q_{01 \to 00},$$
 
 which is Kolmogorov's criterion for reversibility around the cycle 00 → 01 → 11 → 10 → 00 (Kelly
 1979). As a result, the stationary frequencies can be specified directly.
@@ -138,7 +138,7 @@ which is Kolmogorov's criterion for reversibility around the cycle 00 → 01 →
 For each doublet, the stationary frequencies are either equal or drawn from a symmetric Dirichlet
 distribution (as for Fkv with parameter $\alpha_\pi$), and the exchangeability rates are drawn from
 a separate symmetric distribution with parameter $\alpha_e$, generating heterogeneity across
-doublets. $\mathbf{Q}_2$ is then rescaled so that the expected substitution rate per binary
+doublets. $\mathbf Q_2$ is then rescaled so that the expected substitution rate per binary
 character equals 1. Because each transition changes exactly one character, this is equivalent to
 setting the expected rate of the 4-state chain, $-\sum_i \pi_i q_{ii}$, to 2. Evolution along each
 branch is simulated using the jump chain, which alternates exponential waiting times with state
@@ -146,11 +146,11 @@ changes (Gillespie 1977; Yang 2014). The 4-state value at each tip is then decod
 binary character states. Both binary characters must be variable across the tips; doublets that do
 not satisfy this condition are re-simulated.
 
-An analogous model, $\mathbf{Q}_3$, is defined for correlated triplets of binary characters, with 8
+An analogous model, $\mathbf Q_3$, is defined for correlated triplets of binary characters, with 8
 states, 8 stationary frequencies and 12 exchangeability rates (Liu and Zhang 2026). The allowed
 transitions form a 3-dimensional cube: two states are connected if and only if they differ in
 exactly one binary digit. Parameters are drawn and evolution is simulated as for doublets, except
-that $\mathbf{Q}_3$ is rescaled so that the expected rate of the 8-state chain equals 3 (i.e., 1 per
+that $\mathbf Q_3$ is rescaled so that the expected rate of the 8-state chain equals 3 (i.e., 1 per
 binary character). All three decoded binary characters of each triplet must be variable across the
 tips.
 
@@ -169,7 +169,7 @@ output, the root value is fixed at zero without loss of generality (Felsenstein 
 When characters evolve independently, the value of character $j$ at the descendant node $d$ of a
 branch is drawn given its value at the ancestral node $a$ as
 
-$$x_j(d) \sim \mathcal{N}\bigl(x_j(a),\; r_j \mu t\bigr),$$
+$$x_j(d) \sim \mathcal{N}\bigl(x_j(a), r_j \mu t\bigr),$$
 
 where $r_j$ is the relative rate of character $j$ on the branch.
 
@@ -178,7 +178,7 @@ where $r_j$ is the relative rate of character $j$ on the branch.
 When characters are correlated, the $p$ characters evolve under multivariate BM (Revell and Harmon
 2008; Álvarez-Carretero et al. 2019) and are updated jointly on each branch:
 
-$$\mathbf{x}(d) \sim \mathcal{N}_p\bigl(\mathbf{x}(a),\; \mathbf{V}\bigr), \qquad V_{jl} = \sqrt{r_j r_l}\, \mu t\, R_{jl},$$
+$$\mathbf{x}(d) \sim \mathcal{N}_p\bigl(\mathbf{x}(a), \mathbf{V}\bigr), \qquad V_{jl} = \sqrt{r_j r_l} \mu t R_{jl},$$
 
 where $\mathbf{R}$ is a $p \times p$ correlation matrix (symmetric and positive definite, with unit
 diagonal) describing the evolutionary correlations among characters. Each character thus retains its
@@ -205,7 +205,7 @@ Both discrete and continuous characters allow evolutionary rates to vary among b
 characters. On branch $b$, the relative rate of character $j$ is the product of a branch component
 and a character component,
 
-$$r_j = \rho_{g,b}\, \gamma_j,$$
+$$r_j = \rho_{g,b} \gamma_j,$$
 
 where $g$ is the rate partition that contains character $j$. For brevity, the branch index is
 omitted from $r_j$ elsewhere in the text.
@@ -217,7 +217,7 @@ variance $v$, as in uncorrelated relaxed-clock models (Drummond et al. 2006; Ran
 
 Setting $v = 0$ recovers the strict-clock model ($\rho_{g,b} = 1$ on all branches). At the other
 extreme, when each character forms its own partition, every character evolves on the shared
-topology but with its own effective branch lengths, $\rho_{g,b}\, t$. This resembles the
+topology but with its own effective branch lengths, $\rho_{g,b} t$. This resembles the
 "no-common-mechanism" (NCM) model of Tuffley and Steel (1997), in which each character has its own
 free branch lengths and under which maximum likelihood and maximum parsimony choose the same tree
 for symmetric models of character change. The two models are not identical, however. In `msim`, the
@@ -235,7 +235,7 @@ In `msim`, setting $\alpha = 0$ switches off this component ($\gamma_j = 1$ for 
 In both character types, the relative rate $r_j$ multiplies the branch length. For discrete
 characters, the transition probability matrix on a branch becomes $\mathbf{P}(r_j \mu t)$; for
 continuous characters, the BM variance becomes $r_j \mu t$ for independent characters and
-$V_{jl} = \sqrt{r_j r_l}\, \mu t\, R_{jl}$ for correlated characters.
+$V_{jl} = \sqrt{r_j r_l} \mu t R_{jl}$ for correlated characters.
 
 
 ## Command-line Arguments
@@ -346,7 +346,7 @@ characters. Each pair evolves jointly as one four-state character (00, 01, 10, 1
 character of a pair can change at a time (no direct 00 ↔ 11 or 01 ↔ 10 changes). For each pair, the
 exchangeability rates $(a, b, c, d)$ are drawn from a symmetric Dirichlet(1, 1, 1, 1) distribution
 ($\alpha_e = 1$), and the frequencies of the four joint states are also drawn from a symmetric
-Dirichlet(1, 1, 1, 1) distribution ($\alpha_\pi = 1$). The $\mathbf{Q}_2$ matrix is rescaled to a
+Dirichlet(1, 1, 1, 1) distribution ($\alpha_\pi = 1$). The $\mathbf Q_2$ matrix is rescaled to a
 mean rate of 2 for the pair, that is, 1 per character.
 
 The characters are split into two partitions of 10 characters (5 pairs) each. On each branch, the
@@ -419,7 +419,7 @@ is drawn from a Gamma(0.6, 0.6) distribution ($\alpha = 0.6$), so some character
 than others. The values are not rescaled (`scale` = 0), and missing data are as in Case 5.
 
 The discrete characters are 10 correlated binary pairs (doublets), with the stationary frequencies
-and exchangeability rates of $\mathbf{Q}_2$ drawn as in Case 3. There are 10 partitions, so each
+and exchangeability rates of $\mathbf Q_2$ drawn as in Case 3. There are 10 partitions, so each
 pair has its own branch rates, drawn from a lognormal distribution with mean 1 and variance $v = 4$.
 The base rate is $\mu = 1$, and the relative rate of each pair is drawn from a Gamma(1, 1)
 distribution ($\alpha = 1$). Missing data are as in Case 3.
