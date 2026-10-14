@@ -438,6 +438,10 @@ was preformed. The complete data set and commands are provided in the Supplement
 
 ## Discussion
 
+A few points to discuss:
+1. more models, such as Dollo, logical dependent, OU, etc. and user-defined rates
+2. extendablilty, GUI (web or R?)
+3. software development in academia, scopes and challenges 
 
 
 ## References
