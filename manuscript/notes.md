@@ -276,11 +276,11 @@ passes it as a single string; the values are defined in Table 2.
 
 | Value | Used by | Description |
 | :--- | :---: | :--- |
-| `nChar` | both | Number of characters ($p$ for continuous characters) |
-| `nPart` | both | Number of partitions (branch rates shared within, independent across partitions) |
+| `nChar` | both | Number of characters $p$ |
+| `nPart` | both | Number of partitions ($\le p$) |
 | `scale` | `-c` | Output scaling: 1 = rescale to [0, 1]; 2 = standardise (mean 0, SD 1); other = unscaled |
 | `nState`| `-d` | Character type: 2–10 = independent $k$-state; `-2` = correlated binary doublet; `-3` = correlated binary triplet |
-| `alpha` | both | Shape $\alpha$ of the gamma character rates $\gamma_j$ (0 = no variation among characters) |
+| `alpha` | both | Shape $\alpha$ of the gamma character rates $\gamma_j$ (0 = $\gamma_j$ fixed to 1) |
 | `cRate` | both | Base evolutionary rate $\mu$ |
 | `rrVar` | both | Variance $v$ of the lognormal branch rates $\rho_{g,b}$ (0 = strict clock) |
 | `pMiss` | both | Proportion of missing data in fossil taxa (extant taxa: one-fifth of this value) |
@@ -359,7 +359,7 @@ extant taxa.
 To simulate correlated triplets instead, set `nState` to `-3`. It is recommanded to choose `nChar`
 as a multiple of 3 so that all triplets are complete.  Instead of drawing the rates at random, a
 user-defined $4 \times 4$ rate matrix (or $8 \times 8$ for triplets) can be supplied with `-Q`, 
-with rows and columns ordered 00, 01, 10, 11 (or 000, 001, …, 111). `msim` then computes its
+with rows and columns ordered as 00, 01, 10, 11 (or 000, 001, …, 111). `msim` then computes its
 stationary frequencies, rescales it to a mean rate of 2 (or 3), and uses it for all doublets (or
 triplets).
 
@@ -381,8 +381,9 @@ $\mu = 1$. The simulated characters are unscaled (`scale` = 0) and there is no m
 ./msim -i input.tre -o data.nex -c "20 2 1 0 1.0 4.0 0.3" -R cor.txt
 ```
 
-The $20 \times 20$ correlation matrix is specified in `cor.txt`. It must be symmetric and positive
-definite, with diagonal elements equal to 1 and off-diagonal elements between $-1$ and 1.
+The $20 \times 20$ correlation matrix is specified in `cor.txt` (Supplementary Material). It must be
+symmetric and positive definite, with diagonal elements equal to 1 and off-diagonal elements between
+$-1$ and 1.
 
 Characters evolve under multivariate Brownian motion, so the variance accumulated along a branch is
 the product of the branch length, the base rate ($\mu = 1$), and the relative rate of the branch for
@@ -427,7 +428,7 @@ distribution ($\alpha = 1$). Missing data are as in Case 3.
 The output is a single NEXUS file in which the 20 continuous characters (columns 1–20) are followed
 by the 20 discrete characters (columns 21–40). It can be analysed directly in MrBayes as a mixed
 data set (Figure 1). A fixed seed (`-s 12345`) is used, so that the data set shown in Figure 1 can 
-be reproduced.
+be reproduced (Supplementary Material).
 
 
 **Figure 1.** Example simulation for Case 6. (a) The true (rooted) tree used for the simulation;
