@@ -38,7 +38,7 @@ First, characters are often not independent: they are coded from structures that
 and functional pathways, which leads to correlated evolution among discrete characters and to
 integration among continuous characters (Klingenberg 2008; Liu and Zhang 2026). Second, evolutionary
 rates vary substantially among characters and among lineages (Harrison and Larsson 2015; Goloboff et
-al. 202?), and different groups of characters may follow different rate patterns. Third, 
+al. 2019), and different groups of characters may follow different rate patterns. Third, 
 morphological matrices usually include only characters that are variable among the sampled taxa
 (Lewis 2001),  contain much more missing data for fossil taxa than for extant taxa, and occationally
 combine discrete and continuous characters.
@@ -439,16 +439,37 @@ was preformed. The complete data set and commands are provided in the Supplement
 
 ## Discussion
 
-A few points to discuss:
-1. more models, such as Dollo, logical dependent, OU, etc. and user-defined rates
-2. extendablilty, GUI (web or R?)
-3. software development in academia, scopes and challenges 
-4. etc.
+While our implementation demonstrates the viability of the simulator, transitioning academic
+prototypes into production-grade software is constrained by well-documented tension between rapid
+scientific publishing and thorough software engineering (Darriba et al., 2018). As highlighted by
+Darriba et al. (2018), scientific programs developed under typical academic constraints -- such as
+high personnel turnover and scarce maintenance funding —- are particularly vulnerable to technical
+debt and subtle implementation defects that can compromise long-term sustainability.
+Although we prioritized a modular architecture over exhaustive feature complexity to mitigate these
+risks, we recognize that substantial work remains both in expanding model coverage and in rigorous
+software hardening.
+
+[more models, such as Dollo, logical dependent, OU, etc. and user-defined rates]
+
+Currently, our simulator is implemented exclusively as a command-line interface, a design choice
+that prioritises computational efficiency, scriptability, and seamless integration into automated, 
+high-performance computing pipelines. While graphical user interfaces significantly lower the
+barrier to entry for empirical researchers and facilitate interactive parameter exploration or
+teaching, they introduce substantial maintenance overhead and cross-platform dependencies. To
+bridge the gap between accessibility and reproducibility in future releases, we aim to provide
+lightweight bindings for high-level scripting environments such as R, enabling seamless integration
+with established phylogenetic processing packages without compromising the performance or
+maintainability of the core engine.
+
+
 
 ## References
 
 Álvarez-Carretero S., Goswami A., Yang Z., dos Reis M. 2019. Bayesian estimation of species
 divergence times using correlated quantitative characters. Systematic Biology 68:967–986.
+
+Darriba D., Flouri T., Stamatakis A. 2018. The state of software for evolutionary biology. Molecular
+Biology and Evolution 35:1037–1046.
 
 Davies P.I., Higham N.J. 2000. Numerically stable generation of correlation matrices and their
 factors. BIT Numerical Mathematics 40:640–651.
@@ -469,6 +490,9 @@ Molecular Biology and Evolution 26:1879–1888.
 
 Gillespie D.T. 1977. Exact stochastic simulation of coupled chemical reactions. The Journal of
 Physical Chemistry 81:2340–2361.
+
+Goloboff P.A., Pittman M., Pol D., Xu X. 2019. Morphological data sets fit a common mechanism much
+more poorly than DNA sequences and call into question the Mkv model. Systematic Biology 68:494–504.
 
 Goloboff P.A., Torres A., Arias J.S. 2018. Weighted parsimony outperforms other methods of
 phylogenetic inference under models appropriate for morphology. Cladistics 34:407–437.
