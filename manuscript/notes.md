@@ -9,7 +9,8 @@
 
 **Abstrat**  
 
-Morphological characters are important data sources in phylogenetics and are often the only phylogenetic information available for fossils. Simulation is a crucial tool in the development of phylogenetic methods because it provides data with known evolutionary history, allowing researchers to assess the robustness and statistical properties of new analytical approaches. However, many morphological simulators typically focus on a single data type or require users to implement additional features themselves. Here, we introduce `msim`, a user-friendly program for simulating both discrete and continuous characters along phylogenetic trees under continuous-time Markov chains and Brownian motion. `msim` can simulate not only independent but also correlated data by using a combined state matrix for discrete characters and a variance–covariance matrix for continuous characters. It also accommodates evolutionary rate heterogeneity and partitioned simulations. Currently, models such as logical dependencies, the Ornstein–Uhlenbeck process, and Dollo evolution are not implemented. Single output format and the lack of a graphical user interface also remain to be addressed in future versions.
+Simulation is a valuable approach to evaluate the performance of analytical methods in complex scenarios. However, many existing morphological simulators are restricted to a single data type, limiting the scope of complex simulations. Here, we introduce `msim`, a user-friendly program for simulating both discrete and continuous characters along phylogenetic trees using continuous-time Markov chains and Brownian motion. `msim` can simulate not only independent but also correlated data by employing a combined state matrix for discrete characters and a variance–covariance matrix for continuous characters. It also accommodates evolutionary rate heterogeneity and partitioned simulations, both of which are common in morphological datasets. Currently, features such as logical dependency, selective evolution, and Dollo evolution remain unimplemented. Furthermore, the single output format and the lack of a graphical user interface are limitations that remain to be addressed in future versions.
+ 
 
 **Keywords:** Brownian motion, correlated characters, Markov chain, rate heterogeneity, simulation
 
@@ -284,9 +285,9 @@ passes it as a single string; the values are defined in Table 2.
 | `nChar` | both | Number of characters $p$ |
 | `nPart` | both | Number of partitions ($\le p$) |
 | `scale` | `-c` | Output scaling: 1 = rescale to [0, 1]; 2 = standardise (mean 0, SD 1); other = unscaled |
-| `nState`| `-d` | Character type: 2–10 = independent $k$-state; `-2` = correlated binary doublet; `-3` = correlated binary triplet |
+| `nState`| `-d` | Character type: 2–10 = independent $k$-states; `-2` = correlated binary doublet; `-3` = correlated binary triplet |
 | `alpha` | both | Shape $\alpha$ of the gamma character rates $\gamma_j$ (0 = no variation among characters) |
-| `cRate` | both | Base evolutionary rate $\mu$ per characters |
+| `cRate` | both | Base evolutionary rate $\mu$ per character |
 | `rrVar` | both | Variance $v$ of the lognormal branch rates $\rho_{g,b}$ (0 = strict clock) |
 | `pMiss` | both | Proportion of missing data in fossil taxa (extant taxa: one-fifth of this value) |
 
@@ -399,7 +400,7 @@ $v = 4$, independently for the two partitions.
 
 After the simulation, each character is rescaled across the taxa to the range [0, 1] (`scale` = 1),
 which puts all characters on a common scale. Rescaling is a linear transformation and does not
-change the relative positions of the taxa for a character. Alternatively, setting `scale` to 2
+change the relative positions of the taxa for a character, but the branch lengths are scaled overall. Alternatively, setting `scale` to 2
 standardises each character to mean 0 and standard deviation 1 across the taxa. After the
 rescaling, values are randomly replaced by `?` with probability 0.3 for fossil taxa and
 0.3/5 = 0.06 for extant taxa.
@@ -465,7 +466,7 @@ bridge the gap between accessibility and reproducibility in future releases, we 
 lightweight bindings for high-level scripting environments such as R, enabling seamless integration
 with established phylogenetic processing packages without compromising the performance or
 maintainability of the core engine.
-The single output format is another limitations, so we plan to support more comprehensive output formats for broader users.
+Anothor limitation is the single output format. Consequently, more conprehensive output options could be inplemented alongside the graphical interface.
 
 In conclusion, although plenty of aspects remain to be improved, `msim` meets the requirements of most morphological simulations with easy operation and may serve as a useful tool to test new models or algorithms and evaluate the effects of assumption violations.
 

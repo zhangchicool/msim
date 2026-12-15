@@ -1,0 +1,30 @@
+#NEXUS
+[ID: 4938315416]
+begin taxa;
+	dimensions ntax=9;
+	taxlabels
+		t6
+		t1
+		t7
+		t8
+		t3
+		t9
+		t2
+		t4
+		t5
+		;
+end;
+begin trees;
+	translate
+		1	t6,
+		2	t1,
+		3	t7,
+		4	t8,
+		5	t3,
+		6	t9,
+		7	t2,
+		8	t4,
+		9	t5
+		;
+   tree con_all_compat = [&U] (1[&prob=1.00000000e+00,prob_stddev=0.00000000e+00,prob_range={1.00000000e+00,1.00000000e+00},prob(percent)="100",prob+-sd="100+-0"]:1.018842e-01[&length_mean=1.22830296e-01,length_median=1.01884200e-01,length_95%HPD={6.71536300e-06,2.92609800e-01}],6[&prob=1.00000000e+00,prob_stddev=0.00000000e+00,prob_range={1.00000000e+00,1.00000000e+00},prob(percent)="100",prob+-sd="100+-0"]:5.833464e-02[&length_mean=7.25859619e-02,length_median=5.83346400e-02,length_95%HPD={2.19163400e-07,1.83083300e-01}],(((((2[&prob=1.00000000e+00,prob_stddev=0.00000000e+00,prob_range={1.00000000e+00,1.00000000e+00},prob(percent)="100",prob+-sd="100+-0"]:1.452215e-01[&length_mean=1.67434039e-01,length_median=1.45221500e-01,length_95%HPD={9.05418700e-04,3.60065700e-01}],9[&prob=1.00000000e+00,prob_stddev=0.00000000e+00,prob_range={1.00000000e+00,1.00000000e+00},prob(percent)="100",prob+-sd="100+-0"]:6.048744e-01[&length_mean=6.66887321e-01,length_median=6.04874400e-01,length_95%HPD={1.90244600e-01,1.23707700e+00}])[&prob=3.98640091e-01,prob_stddev=1.31984467e-03,prob_range={3.97706820e-01,3.99573362e-01},prob(percent)="40",prob+-sd="40+-0"]:6.132039e-02[&length_mean=8.23615694e-02,length_median=6.13203900e-02,length_95%HPD={2.01601400e-05,2.24251600e-01}],3[&prob=1.00000000e+00,prob_stddev=0.00000000e+00,prob_range={1.00000000e+00,1.00000000e+00},prob(percent)="100",prob+-sd="100+-0"]:2.791324e-02[&length_mean=3.97354495e-02,length_median=2.79132400e-02,length_95%HPD={1.12763200e-07,1.16068800e-01}])[&prob=8.45376975e-01,prob_stddev=2.30972817e-03,prob_range={8.43743750e-01,8.47010199e-01},prob(percent)="85",prob+-sd="85+-0"]:1.404606e-01[&length_mean=1.62643333e-01,length_median=1.40460600e-01,length_95%HPD={1.13571900e-02,3.59568000e-01}],4[&prob=1.00000000e+00,prob_stddev=0.00000000e+00,prob_range={1.00000000e+00,1.00000000e+00},prob(percent)="100",prob+-sd="100+-0"]:8.661503e-02[&length_mean=9.77911177e-02,length_median=8.66150300e-02,length_95%HPD={7.73988400e-06,2.13024200e-01}])[&prob=4.43670422e-01,prob_stddev=1.93262969e-03,prob_range={4.42303846e-01,4.45036998e-01},prob(percent)="44",prob+-sd="44+-0"]:7.381081e-02[&length_mean=9.20338642e-02,length_median=7.38108100e-02,length_95%HPD={3.81597600e-06,2.31458300e-01}],(7[&prob=1.00000000e+00,prob_stddev=0.00000000e+00,prob_range={1.00000000e+00,1.00000000e+00},prob(percent)="100",prob+-sd="100+-0"]:8.566637e-02[&length_mean=1.02914125e-01,length_median=8.56663700e-02,length_95%HPD={4.44699900e-05,2.45716800e-01}],8[&prob=1.00000000e+00,prob_stddev=0.00000000e+00,prob_range={1.00000000e+00,1.00000000e+00},prob(percent)="100",prob+-sd="100+-0"]:8.982576e-02[&length_mean=1.06226886e-01,length_median=8.98257600e-02,length_95%HPD={6.19832500e-05,2.49703600e-01}])[&prob=9.84001067e-01,prob_stddev=1.88549238e-04,prob_range={9.83867742e-01,9.84134391e-01},prob(percent)="98",prob+-sd="98+-0"]:3.155989e-01[&length_mean=3.46223452e-01,length_median=3.15598900e-01,length_95%HPD={4.23462600e-02,6.93937700e-01}])[&prob=3.43343777e-01,prob_stddev=2.49827741e-03,prob_range={3.41577228e-01,3.45110326e-01},prob(percent)="34",prob+-sd="34+-0"]:4.859442e-02[&length_mean=6.36924839e-02,length_median=4.85944200e-02,length_95%HPD={4.07802700e-06,1.73303500e-01}],5[&prob=1.00000000e+00,prob_stddev=0.00000000e+00,prob_range={1.00000000e+00,1.00000000e+00},prob(percent)="100",prob+-sd="100+-0"]:2.467542e-02[&length_mean=3.30765442e-02,length_median=2.46754200e-02,length_95%HPD={3.09348400e-06,9.11728500e-02}])[&prob=6.18425438e-01,prob_stddev=7.91906801e-03,prob_range={6.12825812e-01,6.24025065e-01},prob(percent)="62",prob+-sd="62+-1"]:8.149348e-02[&length_mean=9.87961880e-02,length_median=8.14934800e-02,length_95%HPD={2.24619200e-04,2.38746600e-01}]);
+end;
