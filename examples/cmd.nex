@@ -1,0 +1,12 @@
+Begin MrBayes;
+  execute data.nex;
+
+  lset applyto=(1) nst=2           rate=gamma; [uBM+G]
+  lset applyto=(2) coding=variable rate=gamma; [Mkv+G]
+  unlink shape=(all);
+  prset applyto=(all) ratepr=variable;
+
+  mcmc nchain=1 ngen=1000000 samplefr=100 printfr=10000 diagnfr=50000;
+  sumt;
+  sump;
+End;

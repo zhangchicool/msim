@@ -1,0 +1,683 @@
+
+
+                            MrBayes 3.2.9 x86_64
+
+                      (Bayesian Analysis of Phylogeny)
+
+              Distributed under the GNU General Public License
+
+
+               Type "help" or "help <command>" for information
+                     on the commands that are available.
+
+                   Type "about" for authorship and general
+                       information about the program.
+
+
+
+   Executing file "cmd.nex"
+   UNIX line termination
+   Longest line length = 71
+   Parsing file
+   Reading mrbayes block
+
+      Executing file "data.nex"...
+
+   UNIX line termination
+   Longest line length = 208
+   Parsing file
+   Expecting NEXUS formatted file
+   Reading data block
+      Allocated taxon set
+      Allocated matrix
+      Defining new matrix with 9 taxa and 40 characters
+      Data is Mixed
+         Data for partition 1 is Continuous
+         Data for partition 2 is Standard
+      There are a total of 2 default data divisions
+      Data matrix is interleaved
+      Gaps coded as -
+      Missing data coded as ?
+      Taxon 1 -> t6
+      Taxon 2 -> t1
+      Taxon 3 -> t7
+      Taxon 4 -> t8
+      Taxon 5 -> t3
+      Taxon 6 -> t9
+      Taxon 7 -> t2
+      Taxon 8 -> t4
+      Taxon 9 -> t5
+      Successfully read matrix
+      Setting default partition, dividing characters into 2 parts
+      Setting model defaults
+      Seed (for generating default start values) = 1797581173
+      Setting output file names to "data.nex.run<i>.<p|t>"
+   Exiting data block
+   Reading trees block
+      Successfully read tree 'myrooted'
+   Exiting trees block
+   Reading mrbayes block
+      Setting age of taxon 't6' to Fixed(0.79)
+      Setting age of taxon 't7' to Fixed(0.09)
+      Setting age of taxon 't3' to Fixed(0.17)
+      Setting age of taxon 't9' to Fixed(0.39)
+      Setting age of taxon 't2' to Fixed(0.34)
+      Setting age of taxon 't4' to Fixed(0.17)
+   Exiting mrbayes block
+   Reached end of file
+
+   Returning execution to calling file ...
+
+      Characters are standardized for partition 1
+      Setting Rates to Gamma for partition 1
+      Successfully set likelihood model parameters to
+      partition 1 (if applicable)
+      Enabling Coding Variable for partition 2
+      Setting Rates to Gamma for partition 2
+      Successfully set likelihood model parameters to
+      partition 2 (if applicable)
+      Unlinking
+      Setting Ratepr to Variable [Dirichlet(..,1,..)] for partition 1
+      Setting Ratepr to Variable [Dirichlet(..,1,..)] for partition 2
+      Successfully set prior model parameters to all
+      applicable data partitions 
+      Setting number of chains to 1
+      Setting number of generations to 1000000
+      Setting sample frequency to 100
+      Setting print frequency to 10000
+      Setting diagnosing frequency to 50000
+      Running Markov chain
+      MCMC stamp = 5531593002
+      Seed = 1102423340
+      Swapseed = 1797581173
+      Model settings:
+
+         Settings for partition 1 --
+            Datatype  = Continuous
+                        Characters are standardized (mean 0 stdev 1)
+            Model     = Independent Brownian motion
+            Rates     = Gamma
+                        The distribution is approximated using 4 categories.
+                        Shape parameter is exponentially
+                        distributed with parameter (1.00).
+
+         Settings for partition 2 --
+            Datatype  = Standard
+            Coding    = Variable
+            # States  = Variable, up to 24
+                        State frequencies are fixed to be equal
+            Rates     = Gamma
+                        The distribution is approximated using 4 categories.
+                        Shape parameter is exponentially
+                        distributed with parameter (1.00).
+
+      Active parameters: 
+
+                             Partition(s)
+         Parameters          1  2
+         ------------------------
+         Statefreq           .  1
+         Shape               2  3
+         Ratemultiplier      4  4
+         Topology            5  5
+         Brlens              6  6
+         ------------------------
+
+         Parameters can be linked or unlinked across partitions using 'link' and 'unlink'
+
+         1 --  Parameter  = Alpha_symdir{2}
+               Type       = Symmetric diricihlet distribution alpha_i parameter
+               Prior      = Symmetric dirichlet with all parameters fixed to infinity
+               Partition  = 2
+
+         2 --  Parameter  = Alpha{1}
+               Type       = Shape of scaled gamma distribution of site rates
+               Prior      = Exponential(1.00)
+               Partition  = 1
+
+         3 --  Parameter  = Alpha{2}
+               Type       = Shape of scaled gamma distribution of site rates
+               Prior      = Exponential(1.00)
+               Partition  = 2
+
+         4 --  Parameter  = Ratemultiplier{all}
+               Type       = Partition-specific rate multiplier
+               Prior      = Dirichlet(1.00,1.00)
+               Partitions = 1 and 2
+
+         5 --  Parameter  = Tau{all}
+               Type       = Topology
+               Prior      = All topologies equally probable a priori
+               Partitions = 1 and 2
+               Subparam.  = V{all}
+
+         6 --  Parameter  = V{all}
+               Type       = Branch lengths
+               Prior      = Unconstrained:GammaDir(1.0,0.1000,1.0,1.0)
+               Partitions = 1 and 2
+
+
+
+      The MCMC sampler will use the following moves:
+         With prob.  Chain will use move
+            1.90 %   Multiplier(Alpha{1})
+            1.90 %   Multiplier(Alpha{2})
+            1.43 %   Dirichlet(Ratemultiplier{all})
+            1.43 %   Slider(Ratemultiplier{all})
+            9.52 %   ExtSPR(Tau{all},V{all})
+            9.52 %   ExtTBR(Tau{all},V{all})
+            5.71 %   NNI(Tau{all},V{all})
+            5.71 %   ParsSPR(Tau{all},V{all})
+            5.71 %   ParsTBR(Tau{all},V{all})
+           38.10 %   Multiplier(V{all})
+           13.33 %   Nodeslider(V{all})
+            5.71 %   TLMultiplier(V{all})
+
+      Division 1 has 20 unique site patterns
+      Division 2 has 21 unique site patterns
+      Initializing conditional likelihoods
+      Using standard non-SSE likelihood calculator for division 2 (single-precision)
+      Using standard non-SSE likelihood calculator for division 1 (single-precision)
+
+      Initial log likelihoods and log prior probs for run 1:
+         Chain 1 -- -153.535380 -- 25.207079
+
+      Initial log likelihoods and log prior probs for run 2:
+         Chain 1 -- -169.742236 -- 25.207079
+
+
+      Using a relative burnin of 25.0 % for diagnostics
+
+      Chain results (1000000 generations requested):
+
+          0 -- -153.535 * -169.742 
+      10000 -- -69.759 * -75.897 -- 0:01:39
+      20000 -- -72.946 * -72.104 -- 0:01:38
+      30000 -- -68.409 * -64.104 -- 0:01:04
+      40000 -- -67.785 * -72.029 -- 0:01:12
+      50000 -- -65.058 * -70.470 -- 0:01:16
+
+      Average standard deviation of split frequencies: 0.013008
+
+      60000 -- -67.182 * -66.407 -- 0:01:18
+      70000 -- -65.330 * -68.363 -- 0:01:06
+      80000 -- -64.273 * -62.542 -- 0:01:09
+      90000 -- -65.391 * -64.484 -- 0:01:10
+      100000 -- -67.722 * -65.241 -- 0:01:02
+
+      Average standard deviation of split frequencies: 0.018317
+
+      110000 -- -68.490 * -70.572 -- 0:01:04
+      120000 -- -66.424 * -68.203 -- 0:01:06
+      130000 -- -70.824 * -67.753 -- 0:01:00
+      140000 -- -70.627 * -68.009 -- 0:01:01
+      150000 -- -69.567 * -67.827 -- 0:01:02
+
+      Average standard deviation of split frequencies: 0.009629
+
+      160000 -- -72.483 * -64.853 -- 0:01:02
+      170000 -- -66.893 * -71.250 -- 0:00:58
+      180000 -- -70.844 * -62.645 -- 0:00:59
+      190000 -- -63.495 * -72.521 -- 0:00:59
+      200000 -- -65.633 * -69.560 -- 0:00:59
+
+      Average standard deviation of split frequencies: 0.016174
+
+      210000 -- -69.708 * -68.062 -- 0:01:00
+      220000 -- -69.059 * -67.250 -- 0:00:56
+      230000 -- -64.906 * -65.376 -- 0:00:56
+      240000 -- -66.535 * -68.104 -- 0:00:56
+      250000 -- -69.064 * -66.749 -- 0:00:54
+
+      Average standard deviation of split frequencies: 0.019569
+
+      260000 -- -66.820 * -67.104 -- 0:00:54
+      270000 -- -70.096 * -74.234 -- 0:00:54
+      280000 -- -63.030 * -69.415 -- 0:00:53
+      290000 -- -63.550 * -67.537 -- 0:00:53
+      300000 -- -69.425 * -64.857 -- 0:00:51
+
+      Average standard deviation of split frequencies: 0.021754
+
+      310000 -- -63.688 * -65.287 -- 0:00:51
+      320000 -- -63.322 * -61.770 -- 0:00:50
+      330000 -- -78.630 * -69.524 -- 0:00:50
+      340000 -- -64.784 * -71.979 -- 0:00:48
+      350000 -- -66.349 * -69.755 -- 0:00:48
+
+      Average standard deviation of split frequencies: 0.015977
+
+      360000 -- -66.811 * -66.539 -- 0:00:47
+      370000 -- -65.593 * -69.722 -- 0:00:47
+      380000 -- -66.045 * -71.073 -- 0:00:45
+      390000 -- -68.366 * -64.853 -- 0:00:45
+      400000 -- -66.054 * -63.783 -- 0:00:44
+
+      Average standard deviation of split frequencies: 0.017947
+
+      410000 -- -66.349 * -66.282 -- 0:00:44
+      420000 -- -74.849 * -69.642 -- 0:00:42
+      430000 -- -66.473 * -66.119 -- 0:00:42
+      440000 -- -68.107 * -65.608 -- 0:00:41
+      450000 -- -68.056 * -70.463 -- 0:00:40
+
+      Average standard deviation of split frequencies: 0.016791
+
+      460000 -- -78.072 * -68.792 -- 0:00:39
+      470000 -- -68.119 * -64.663 -- 0:00:39
+      480000 -- -62.900 * -70.372 -- 0:00:37
+      490000 -- -75.557 * -61.552 -- 0:00:37
+      500000 -- -72.171 * -65.088 -- 0:00:37
+
+      Average standard deviation of split frequencies: 0.012473
+
+      510000 -- -64.239 * -64.059 -- 0:00:35
+      520000 -- -70.920 * -68.190 -- 0:00:35
+      530000 -- -64.430 * -64.673 -- 0:00:34
+      540000 -- -64.881 * -67.272 -- 0:00:34
+      550000 -- -65.272 * -70.538 -- 0:00:32
+
+      Average standard deviation of split frequencies: 0.008183
+
+      560000 -- -67.308 * -65.781 -- 0:00:32
+      570000 -- -65.993 * -69.753 -- 0:00:31
+      580000 -- -69.335 * -65.595 -- 0:00:31
+      590000 -- -68.663 * -65.412 -- 0:00:30
+      600000 -- -66.647 * -73.733 -- 0:00:29
+
+      Average standard deviation of split frequencies: 0.007449
+
+      610000 -- -64.824 * -63.548 -- 0:00:28
+      620000 -- -67.887 * -65.882 -- 0:00:28
+      630000 -- -66.716 * -65.476 -- 0:00:27
+      640000 -- -65.149 * -69.132 -- 0:00:26
+      650000 -- -64.848 * -66.155 -- 0:00:25
+
+      Average standard deviation of split frequencies: 0.006925
+
+      660000 -- -69.798 * -64.666 -- 0:00:25
+      670000 -- -68.677 * -61.161 -- 0:00:24
+      680000 -- -71.715 * -62.964 -- 0:00:23
+      690000 -- -68.884 * -65.085 -- 0:00:22
+      700000 -- -70.806 * -68.472 -- 0:00:21
+
+      Average standard deviation of split frequencies: 0.007186
+
+      710000 -- -70.151 * -72.552 -- 0:00:21
+      720000 -- -73.731 * -70.029 -- 0:00:20
+      730000 -- -68.563 * -68.209 -- 0:00:19
+      740000 -- -71.620 * -72.997 -- 0:00:19
+      750000 -- -67.168 * -61.683 -- 0:00:18
+
+      Average standard deviation of split frequencies: 0.006001
+
+      760000 -- -70.097 * -69.237 -- 0:00:17
+      770000 -- -69.549 * -64.874 -- 0:00:17
+      780000 -- -67.734 * -65.857 -- 0:00:16
+      790000 -- -69.739 * -64.958 -- 0:00:15
+      800000 -- -65.614 * -65.824 -- 0:00:14
+
+      Average standard deviation of split frequencies: 0.006333
+
+      810000 -- -66.687 * -64.102 -- 0:00:14
+      820000 -- -66.500 * -72.236 -- 0:00:13
+      830000 -- -62.755 * -69.016 -- 0:00:12
+      840000 -- -69.416 * -66.987 -- 0:00:11
+      850000 -- -61.981 * -65.567 -- 0:00:11
+
+      Average standard deviation of split frequencies: 0.005841
+
+      860000 -- -65.738 * -72.993 -- 0:00:10
+      870000 -- -65.739 * -65.061 -- 0:00:09
+      880000 -- -69.345 * -62.194 -- 0:00:08
+      890000 -- -62.887 * -67.154 -- 0:00:08
+      900000 -- -66.171 * -69.299 -- 0:00:07
+
+      Average standard deviation of split frequencies: 0.006476
+
+      910000 -- -65.808 * -71.132 -- 0:00:06
+      920000 -- -69.760 * -73.532 -- 0:00:05
+      930000 -- -73.462 * -62.111 -- 0:00:05
+      940000 -- -67.050 * -68.949 -- 0:00:04
+      950000 -- -64.968 * -70.245 -- 0:00:03
+
+      Average standard deviation of split frequencies: 0.004689
+
+      960000 -- -67.519 * -69.529 -- 0:00:02
+      970000 -- -72.074 * -68.294 -- 0:00:02
+      980000 -- -70.761 * -66.142 -- 0:00:01
+      990000 -- -69.494 * -69.231 -- 0:00:00
+      1000000 -- -68.705 * -74.196 -- 0:00:00
+
+      Average standard deviation of split frequencies: 0.004140
+
+      Analysis completed in 1 mins 13 seconds
+      Analysis used 27.60 seconds of CPU time
+      Likelihood of best state for run 1 was -59.09
+      Likelihood of best state for run 2 was -58.82
+      Acceptance rates for the moves in run 1:
+         With prob.   (last 1000)   chain accepted proposals by move
+            57.0 %     ( 54 %)     Multiplier(Alpha{1})
+            90.0 %     ( 89 %)     Multiplier(Alpha{2})
+            84.0 %     ( 85 %)     Dirichlet(Ratemultiplier{all})
+            94.8 %     ( 94 %)     Slider(Ratemultiplier{all})
+            30.5 %     ( 34 %)     ExtSPR(Tau{all},V{all})
+            23.6 %     ( 23 %)     ExtTBR(Tau{all},V{all})
+            35.5 %     ( 36 %)     NNI(Tau{all},V{all})
+            27.3 %     ( 28 %)     ParsSPR(Tau{all},V{all})
+            23.1 %     ( 23 %)     ParsTBR(Tau{all},V{all})
+            37.8 %     ( 25 %)     Multiplier(V{all})
+            52.6 %     ( 56 %)     Nodeslider(V{all})
+            37.2 %     ( 30 %)     TLMultiplier(V{all})
+      Acceptance rates for the moves in run 2:
+         With prob.   (last 1000)   chain accepted proposals by move
+            56.7 %     ( 53 %)     Multiplier(Alpha{1})
+            89.7 %     ( 88 %)     Multiplier(Alpha{2})
+            83.5 %     ( 82 %)     Dirichlet(Ratemultiplier{all})
+            94.6 %     ( 94 %)     Slider(Ratemultiplier{all})
+            30.3 %     ( 29 %)     ExtSPR(Tau{all},V{all})
+            23.2 %     ( 24 %)     ExtTBR(Tau{all},V{all})
+            35.7 %     ( 41 %)     NNI(Tau{all},V{all})
+            27.0 %     ( 25 %)     ParsSPR(Tau{all},V{all})
+            22.4 %     ( 23 %)     ParsTBR(Tau{all},V{all})
+            37.7 %     ( 24 %)     Multiplier(V{all})
+            52.6 %     ( 57 %)     Nodeslider(V{all})
+            37.4 %     ( 28 %)     TLMultiplier(V{all})
+      Summarizing trees in files "data.nex.run1.t" and "data.nex.run2.t"
+      Using relative burnin ('relburnin=yes'), discarding the first 25 % of sampled trees
+      Writing statistics to files data.nex.<parts|tstat|vstat|trprobs|con>
+      Examining first file ...
+      Found one tree block in file "data.nex.run1.t" with 10001 trees in last block
+      Expecting the same number of trees in the last tree block of all files
+
+      Tree reading status:
+
+      0      10      20      30      40      50      60      70      80      90     100
+      v-------v-------v-------v-------v-------v-------v-------v-------v-------v-------v
+      *********************************************************************************
+
+      Read a total of 20002 trees in 2 files (sampling 15002 of them)
+         (Each file contained 10001 trees of which 7501 were sampled)
+                                                                                   
+      General explanation:                                                          
+                                                                                   
+      In an unrooted tree, a taxon bipartition (split) is specified by removing a   
+      branch, thereby dividing the species into those to the left and those to the  
+      right of the branch. Here, taxa to one side of the removed branch are denoted 
+      '.' and those to the other side are denoted '*'. Specifically, the '.' symbol 
+      is used for the taxa on the same side as the outgroup.                        
+                                                                                   
+      In a rooted or clock tree, the tree is rooted using the model and not by      
+      reference to an outgroup. Each bipartition therefore corresponds to a clade,  
+      that is, a group that includes all the descendants of a particular branch in  
+      the tree.  Taxa that are included in each clade are denoted using '*', and    
+      taxa that are not included are denoted using the '.' symbol.                  
+                                                                                   
+      The output first includes a key to all the bipartitions with frequency larger 
+      or equal to (Minpartfreq) in at least one run. Minpartfreq is a parameter to  
+      sumt command and currently it is set to 0.10.  This is followed by a table  
+      with statistics for the informative bipartitions (those including at least    
+      two taxa), sorted from highest to lowest probability. For each bipartition,   
+      the table gives the number of times the partition or split was observed in all
+      runs (#obs) and the posterior probability of the bipartition (Probab.), which 
+      is the same as the split frequency. If several runs are summarized, this is   
+      followed by the minimum split frequency (Min(s)), the maximum frequency       
+      (Max(s)), and the standard deviation of frequencies (Stddev(s)) across runs.  
+      The latter value should approach 0 for all bipartitions as MCMC runs converge.
+                                                                                   
+      This is followed by a table summarizing branch lengths, node heights (if a    
+      clock model was used) and relaxed clock parameters (if a relaxed clock model  
+      was used). The mean, variance, and 95 % credible interval are given for each 
+      of these parameters. If several runs are summarized, the potential scale      
+      reduction factor (PSRF) is also given; it should approach 1 as runs converge. 
+      Node heights will take calibration points into account, if such points were   
+      used in the analysis.                                                         
+                                                                                    
+      Note that Stddev may be unreliable if the partition is not present in all     
+      runs (the last column indicates the number of runs that sampled the partition 
+      if more than one run is summarized). The PSRF is not calculated at all if     
+      the partition is not present in all runs.The PSRF is also sensitive to small  
+      sample sizes and it should only be considered a rough guide to convergence    
+      since some of the assumptions allowing one to interpret it as a true potential
+      scale reduction factor are violated in MrBayes.                               
+                                                                                    
+      List of taxa in bipartitions:                                                 
+                                                                                   
+         1 -- t6
+         2 -- t1
+         3 -- t7
+         4 -- t8
+         5 -- t3
+         6 -- t9
+         7 -- t2
+         8 -- t4
+         9 -- t5
+
+      Key to taxon bipartitions (saved to file "data.nex.parts"):
+
+      ID -- Partition
+      ---------------
+       1 -- .********
+       2 -- .*.......
+       3 -- ..*......
+       4 -- ...*.....
+       5 -- ....*....
+       6 -- .....*...
+       7 -- ......*..
+       8 -- .......*.
+       9 -- ........*
+      10 -- ......***
+      11 -- .*****...
+      12 -- ...**....
+      13 -- .****....
+      14 -- ......**.
+      15 -- .**......
+      16 -- ......*.*
+      17 -- .*.**....
+      18 -- .......**
+      19 -- ..***....
+      20 -- .....****
+      21 -- .***.....
+      ---------------
+
+      Summary statistics for informative taxon bipartitions
+         (saved to file "data.nex.tstat"):
+
+      ID   #obs     Probab.     Sd(s)+      Min(s)      Max(s)   Nruns 
+      -----------------------------------------------------------------
+      10  15002    1.000000    0.000000    1.000000    1.000000    2
+      11  10693    0.712772    0.006505    0.708172    0.717371    2
+      12   9588    0.639115    0.009992    0.632049    0.646181    2
+      13   8783    0.585455    0.002168    0.583922    0.586988    2
+      14   8489    0.565858    0.007447    0.560592    0.571124    2
+      15   7042    0.469404    0.003582    0.466871    0.471937    2
+      16   4240    0.282629    0.005468    0.278763    0.286495    2
+      17   2318    0.154513    0.000566    0.154113    0.154913    2
+      18   2273    0.151513    0.001980    0.150113    0.152913    2
+      19   1963    0.130849    0.004996    0.127316    0.134382    2
+      20   1665    0.110985    0.006316    0.106519    0.115451    2
+      21   1539    0.102586    0.000660    0.102120    0.103053    2
+      -----------------------------------------------------------------
+      + Convergence diagnostic (standard deviation of split frequencies)
+        should approach 0.0 as runs converge.
+
+
+      Summary statistics for branch and node parameters
+         (saved to file "data.nex.vstat"):
+
+                                                   95% HPD Interval
+                                                 --------------------
+      Parameter           Mean       Variance     Lower       Upper       Median     PSRF+  Nruns
+      -------------------------------------------------------------------------------------------
+      length{all}[1]     0.053581    0.002027    0.000005    0.135637    0.042616    1.000    2
+      length{all}[2]     0.024865    0.000368    0.000014    0.059441    0.020174    1.000    2
+      length{all}[3]     0.017682    0.000217    0.000012    0.045605    0.013823    1.001    2
+      length{all}[4]     0.116218    0.004152    0.029410    0.236437    0.102089    1.001    2
+      length{all}[5]     0.038117    0.000826    0.000007    0.088457    0.031995    1.001    2
+      length{all}[6]     0.010282    0.000147    0.000001    0.032578    0.006542    1.000    2
+      length{all}[7]     0.014667    0.000257    0.000004    0.043983    0.009975    1.001    2
+      length{all}[8]     0.053313    0.001101    0.004966    0.116877    0.046313    1.003    2
+      length{all}[9]     0.078430    0.002464    0.005827    0.163726    0.068270    1.000    2
+      length{all}[10]    0.202448    0.015807    0.043312    0.435211    0.171964    1.002    2
+      length{all}[11]    0.042411    0.001081    0.000027    0.104208    0.034862    1.003    2
+      length{all}[12]    0.031912    0.000688    0.000009    0.079471    0.026026    1.002    2
+      length{all}[13]    0.025163    0.000473    0.000010    0.066209    0.019556    1.000    2
+      length{all}[14]    0.034591    0.001137    0.000002    0.092265    0.026318    1.001    2
+      length{all}[15]    0.018574    0.000347    0.000000    0.052814    0.013447    1.001    2
+      length{all}[16]    0.025395    0.000797    0.000005    0.072410    0.017990    1.000    2
+      length{all}[17]    0.010924    0.000143    0.000005    0.033419    0.007253    1.000    2
+      length{all}[18]    0.015895    0.000285    0.000036    0.046961    0.011398    1.001    2
+      length{all}[19]    0.010542    0.000134    0.000004    0.032381    0.006895    1.000    2
+      length{all}[20]    0.018982    0.000372    0.000002    0.055191    0.013780    1.000    2
+      length{all}[21]    0.017596    0.000344    0.000012    0.050118    0.012372    0.999    2
+      -------------------------------------------------------------------------------------------
+      + Convergence diagnostic (PSRF = Potential Scale Reduction Factor; Gelman
+        and Rubin, 1992) should approach 1.0 as runs converge. NA is reported when
+        deviation of parameter values within all runs is 0 or when a parameter
+        value (a branch length, for instance) is not sampled in all runs.
+
+
+      Summary statistics for partitions with frequency >= 0.10 in at least one run:
+          Average standard deviation of split frequencies = 0.004140
+          Maximum standard deviation of split frequencies = 0.009992
+          Average PSRF for parameter values (excluding NA and >10.0) = 1.001
+          Maximum PSRF for parameter values = 1.003
+
+
+      Clade credibility values:
+
+      /------------------------------------------------------------------------ t6 (1)
+      |                                                                               
+      |                                                     /------------------ t2 (7)
+      |                                   /--------57-------+                         
+      |                                   |                 \------------------ t4 (8)
+      |----------------100----------------+                                           
+      |                                   \------------------------------------ t5 (9)
+      +                                                                               
+      |                                   /------------------------------------ t1 (2)
+      |                                   |                                           
+      |                                   |------------------------------------ t7 (3)
+      |                 /--------59-------+                                           
+      |                 |                 |                 /------------------ t8 (4)
+      |                 |                 \--------64-------+                         
+      \--------71-------+                                   \------------------ t3 (5)
+                        |                                                             
+                        \------------------------------------------------------ t9 (6)
+                                                                                      
+
+      Phylogram (based on average branch lengths):
+
+      /------------- t6 (1)
+      |                                                                               
+      |                                                         /--- t2 (7)
+      |                                                  /------+                     
+      |                                                  |      \-------------- t4 (8)
+      |--------------------------------------------------+                            
+      |                                                  \-------------------- t5 (9)
+      +                                                                               
+      |               /------ t1 (2)
+      |               |                                                               
+      |               |---- t7 (3)
+      |         /-----+                                                               
+      |         |     |       /------------------------------ t8 (4)
+      |         |     \-------+                                                       
+      \---------+             \--------- t3 (5)
+                |                                                                     
+                \-- t9 (6)
+                                                                                      
+      |-------------| 0.050 expected changes per site
+
+      Calculating tree probabilities...
+
+      Credible sets of trees (1328 trees sampled):
+         50 % credible set contains 21 trees
+         90 % credible set contains 421 trees
+         95 % credible set contains 693 trees
+         99 % credible set contains 1178 trees
+
+      Summarizing parameters in files data.nex.run1.p and data.nex.run2.p
+      Writing summary statistics to file data.nex.pstat
+      Using relative burnin ('relburnin=yes'), discarding the first 25 % of samples
+
+      Below are rough plots of the generation (x-axis) versus the log   
+      probability of observing the data (y-axis). You can use these     
+      graphs to determine what the burn in for your analysis should be. 
+      When the log probability starts to plateau you may be at station- 
+      arity. Sample trees and parameters after the log probability      
+      plateaus. Of course, this is not a guarantee that you are at sta- 
+      tionarity. Also examine the convergence diagnostics provided by   
+      the 'sump' and 'sumt' commands for all the parameters in your     
+      model. Remember that the burn in is the number of samples to dis- 
+      card. There are a total of ngen / samplefreq samples taken during 
+      a MCMC analysis.                                                  
+
+      Overlay plot for both runs:
+      (1 = Run number 1; 2 = Run number 2; * = Both runs)
+
+      +------------------------------------------------------------+ -66.82
+      |2                     1           1                21       |
+      |     2 1   2        2                            2   2      |
+      |   *          *           21 21  22              12   *     |
+      | 1       1     21 *21       *  22     211           2  1 212|
+      | 2* 111   1     2*   22 2      111 2*1   1*222    1  1      |
+      |    2 2 2 2122 1   1 1  1  2 1        1  2    212      2    |
+      |         2             1 1         1    2   1 1         1   |
+      |       2    1                 2              1  1  1     12 |
+      |             1         2  1            2       2        2   |
+      |        1                            2     1                |
+      |                                                            |
+      |1                                                           |
+      |                                                            |
+      |                                                            |
+      |                         2                                 1|
+      +------+-----+-----+-----+-----+-----+-----+-----+-----+-----+ -70.54
+      ^                                                            ^
+      250000                                                       1000000
+
+
+      Estimated marginal likelihoods for runs sampled in files
+         "data.nex.run1.p" and "data.nex.run2.p":
+         (Use the harmonic mean for Bayes factor comparisons of models)
+
+         (Values are saved to the file data.nex.lstat)
+
+      Run   Arithmetic mean   Harmonic mean
+      --------------------------------------
+        1        -64.60           -75.43
+        2        -64.59           -76.10
+      --------------------------------------
+      TOTAL      -64.60           -75.82
+      --------------------------------------
+
+
+      Model parameter summaries over the runs sampled in files
+         "data.nex.run1.p" and "data.nex.run2.p":
+         Summaries are based on a total of 15002 samples from 2 runs.
+         Each run produced 10001 samples of which 7501 samples were included.
+         Parameter summaries saved to file "data.nex.pstat".
+
+                                            95% HPD Interval
+                                          --------------------
+      Parameter      Mean      Variance     Lower       Upper       Median    min ESS*  avg ESS    PSRF+ 
+      --------------------------------------------------------------------------------------------------
+      TL{all}     0.735992    0.113722    0.279153    1.336893    0.661871    249.97    274.21    1.003
+      alpha{1}    0.583484    0.024143    0.269832    0.869810    0.579951   1134.89   1155.80    1.000
+      alpha{2}    1.096681    1.058437    0.000420    3.078638    0.814668    232.41    244.04    1.000
+      m{1}        1.166045    0.114683    0.542917    1.798027    1.184308    120.93    129.02    1.003
+      m{2}        0.833955    0.114683    0.201652    1.456911    0.815765    120.93    129.02    1.003
+      --------------------------------------------------------------------------------------------------
+      * Convergence diagnostic (ESS = Estimated Sample Size); min and avg values
+        correspond to minimal and average ESS among runs. 
+        ESS value below 100 may indicate that the parameter is undersampled. 
+      + Convergence diagnostic (PSRF = Potential Scale Reduction Factor; Gelman
+        and Rubin, 1992) should approach 1.0 as runs converge.
+
+
+   Exiting mrbayes block
+   Reached end of file
+
+   Tasks completed, exiting program because mode is noninteractive
+   To return control to the command line after completion of file processing, 
+   set mode to interactive with 'mb -i <filename>' (i is for interactive)
+   or use 'set mode=interactive'
+
