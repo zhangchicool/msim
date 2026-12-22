@@ -25,15 +25,12 @@ Begin data;
   ;
 End;
 
-Begin trees;
-  tree myrooted=[&R]((t6:0.110000,((((t1:0.174000,t7:0.089000):0.021000,t8:0.195000):0.036000,t3:0.057000):0.169000,t9:0.008000):0.502000):0.098000,(t2:0.060000,(t4:0.177000,t5:0.345000):0.057000):0.598000);
-End;
 
 Begin MrBayes;
-  calibrate t6=fixed(0.792000);
-  calibrate t7=fixed(0.085000);
-  calibrate t3=fixed(0.174000);
-  calibrate t9=fixed(0.392000);
-  calibrate t2=fixed(0.342000);
-  calibrate t4=fixed(0.168000);
+  calibrate t6=fixed(0.792);
+  calibrate t7=fixed(0.085);
+  calibrate t3=fixed(0.174);
+  calibrate t9=fixed(0.392);
+  calibrate t2=fixed(0.342);
+  calibrate t4=fixed(0.168);
 End;
