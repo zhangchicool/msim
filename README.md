@@ -3,9 +3,9 @@
 
 **Xueer Liu**<sup>1</sup> and **Chi Zhang**<sup>2,3</sup>
 
-<sup>1</sup> School of Life Sciences, Yunnan University, Kunming 650500, Yunnan, China
+<sup>1</sup> School of Life Sciences, Yunnan University, Kunming 650500, Yunnan, China\ 
 <sup>2</sup> Key Laboratory of Vertebrate Evolution and Human Origins, Institute of Vertebrate
- Paleontology and Paleoanthropology, Chinese Academy of Sciences, Beijing 100044, China
+ Paleontology and Paleoanthropology, Chinese Academy of Sciences, Beijing 100044, China\ 
 <sup>3</sup> University of Chinese Academy of Sciences, Beijing 101408, China
 
 
