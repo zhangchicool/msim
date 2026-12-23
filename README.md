@@ -4,19 +4,31 @@
 **Xueer Liu**<sup>1</sup> and **Chi Zhang**<sup>2,3</sup>
 
 <sup>1</sup> School of Life Sciences, Yunnan University, Kumming 650500, Yunnan, China  
-<sup>2</sup> Key Laboratory of Vertebrate Evolution and Human Origins, Institute of Vertebrate Paleontology and Paleoanthropology, Chinese Academy of Sciences, Beijing 100044, China  
+<sup>2</sup> Key Laboratory of Vertebrate Evolution and Human Origins, Institute of Vertebrate
+ Paleontology and Paleoanthropology, Chinese Academy of Sciences, Beijing 100044, China  
 <sup>3</sup> University of Chinese Academy of Sciences, Beijing 101408, China
 
-**Abstrat**  
 
-Simulation is a valuable approach to evaluate the performance of analytical methods in complex scenarios. However, many existing morphological simulators are restricted to a single data type, limiting the scope of complex simulations. Here, we introduce `msim`, a user-friendly program for simulating both discrete and continuous characters along phylogenetic trees using continuous-time Markov chains and Brownian motion. `msim` can simulate not only independent but also correlated data by employing a combined state matrix for discrete characters and a variance–covariance matrix for continuous characters. It also accommodates evolutionary rate heterogeneity and partitioned simulations, both of which are common in morphological datasets. Currently, features such as logical dependency, selective evolution, and Dollo evolution remain unimplemented. Furthermore, the single output format and the lack of a graphical user interface are limitations that remain to be addressed in future versions.
- 
+**Abstract**
+
+Simulation is essential for evaluating phylogenetic methods, yet existing tools often focus on a
+single morphological data type or require users to combine separate workflows. We present `msim`, a
+standalone program for simulating discrete and continuous morphological characters along
+phylogenetic trees. Discrete characters evolve under continuous-time Markov chains, including
+user-defined rate matrices and correlated evolution among pairs or triplets of binary characters;
+continuous characters evolve under univariate or multivariate Brownian motion, with correlations
+specified by the user. For both data types, `msim` supports rate variation among characters and
+branches, with branch-rate heterogeneity shared within user-defined partitions. It can combine
+discrete and continuous characters, introduce missing data at different levels in fossil and extant
+taxa, and write the simulated matrix, generating tree, and fossil ages to a NEXUS file for analysis
+in MrBayes. Written in C without external dependencies, `msim` provides a lightweight tool for
+generating diverse morphological datasets for reproducible simulation studies.
+
 
 **Keywords:** Brownian motion, correlated characters, Markov chain, rate heterogeneity, simulation
 
 **Corresponding author:** Chi Zhang  
 **Email:** zhangchi@ivpp.ac.cn
-
 
 
 ## Introduction
@@ -63,9 +75,9 @@ For both data types, rates can vary among characters and among branches, with br
 within user-defined partitions. `msim` also introduces missing data at different levels in fossil
 and extant taxa, and writes the simulated matrix, the true tree and the fossil ages in a NEXUS file
 that can be analysed directly in MrBayes (Ronquist et al. 2012a). Because it is written in C and has
-no external dependencies, `msim` is fast and can be easily integrated into simulation pipelines (Barido-Sottani et al. 2020). In
-the following sections, we describe the models implemented in `msim`, its command-line interface,
-and several examples of its use.
+no external dependencies, `msim` is fast and can be easily integrated into simulation pipelines
+(Barido-Sottani et al. 2020). In the following sections, we describe the models implemented in
+ `msim`, its command-line interface, and several examples of its use.
 
 ## Character generation models
 
@@ -219,7 +231,7 @@ omitted from $r_j$ elsewhere in the text.
 For variation among branches, characters are grouped into partitions. All characters within
 partition $g$ share the same branch component $\rho_{g,b}$ on branch $b$, which is drawn
 independently across partitions and across branches from a lognormal distribution with mean 1 and
-variance $v$, as in uncorrelated relaxed-clock models (Drummond et al. 2006; Rannala and Yang 2007).
+variance $v$, as in uncorrelated relaxed-clock models (Drummond et al. 2006).
 
 Setting $v = 0$ recovers the strict-clock model ($\rho_{g,b} = 1$ on all branches). At the other
 extreme, when each character forms its own partition, every character evolves on the shared
@@ -400,10 +412,10 @@ $v = 4$, independently for the two partitions.
 
 After the simulation, each character is rescaled across the taxa to the range [0, 1] (`scale` = 1),
 which puts all characters on a common scale. Rescaling is a linear transformation and does not
-change the relative positions of the taxa for a character, but the branch lengths are scaled overall. Alternatively, setting `scale` to 2
-standardises each character to mean 0 and standard deviation 1 across the taxa. After the
-rescaling, values are randomly replaced by `?` with probability 0.3 for fossil taxa and
-0.3/5 = 0.06 for extant taxa.
+change the relative positions of the taxa for a character, but the branch lengths are scaled 
+overall.  Alternatively, setting `scale` to 2 standardises each character to mean 0 and standard
+deviation 1 across the taxa. After the rescaling, values are randomly replaced by `?` with
+probability 0.3 for fossil taxa and 0.3/5 = 0.06 for extant taxa.
 
 ### Case 6: combined discrete and continuous characters
 
@@ -436,6 +448,7 @@ by the 20 discrete characters (columns 21–40). It can be analysed directly in 
 data set (Figure 1). A fixed seed (`-s 12345`) is used, so that the data set shown in Figure 1 can 
 be reproduced (Supplementary Material).
 
+![](examples/case6.svg)
 
 **Figure 1.** Example simulation for Case 6. (a) The true (rooted) tree used for the simulation;
 (b) the simulated data matrix in NEXUS format, containing both continuous and discrete characters;
@@ -445,57 +458,55 @@ was preformed. The complete data set and commands are provided in the Supplement
 
 ## Discussion
 
-While our implementation demonstrates the viability of the simulator, transitioning academic
-prototypes into production-grade software is constrained by well-documented tension between rapid
-scientific publishing and thorough software engineering (Darriba et al., 2018). As highlighted by
-Darriba et al. (2018), scientific programs developed under typical academic constraints -- such as
-high personnel turnover and scarce maintenance funding —- are particularly vulnerable to technical
-debt and subtle implementation defects that can compromise long-term sustainability.
-Although we prioritized a modular architecture over exhaustive feature complexity to mitigate these
-risks, we recognize that substantial work remains both in expanding model coverage and in rigorous
-software hardening.
+Developing and maintaining scientific software under academic constraints can be difficult. High
+personnel turnover and limited maintenance funding can contribute to technical debt and subtle
+implementation defects that undermine long-term sustainability (Darriba et al., 2018). We have
+favored a modular architecture over a broader feature set, but `msim` still needs expanded model
+coverage and further software testing and hardening.
 
-The program incorporates almost common morphological models, such as Mk, BM and rate-heterogeneity. Although these models have been implemented in some existing programs (Revell 2012, Pennell et al. 2014, Höhna et al. 2016, Mulvey et al. 2026), `msim` integrates different data types and expands to include more models such as Fk and combined state matrices, yet further models still need to be included. Logical dependence — where the states of sub‑characters (secondary characters) depend on the absence of the primary characters — is pervasive in morphological data, but its analysis remains fraught with difficulties (Maddison 1993). Simões (2023) simulated logical dependence by recoding the states of sub‑characters to the gap symbol ‘-’; this may be the first such attempt, but this artificial dependence is less rigorous. Tovasov (2019, 2023) has proposed the embedded dependency (ED) model and structured Markov models (SMMs) for analyzing logical dependence. These models require an embedded substitution matrix for logically dependent characters, so a clear description of relationships defined by users is critical. Dollo’s model and the Ornstein–Uhlenbeck process are also widely used for morphological data. A substitution matrix in a Markov chain with a small birth rate and a large death rate can be similar to the core pattern of Dollo’s law: rare gain and frequent loss, with regain after loss being effectively negligible (Gould 1970; Nicholls and Gray 2006). Both models have been used to simulate data in several existing programs and softwares (Kelly et al. 2023; Guillerme 2024; Revell 2024). These two models would be excellent additions to `msim`.
+`msim` implements widely used models of morphological evolution, including Mk-type models for
+discrete characters, Brownian motion for continuous characters, and evolutionary rate heterogeneity.
+Several important processes remain outside its current scope. Logical dependence, in which the
+applicability or state of one character depends on another, is common in morphological data but
+remains challenging to model (Maddison 1993). Explicit approaches include the embedded-dependency
+(ED) model and structured Markov models (Tarasov 2019, 2023), which require users to specify 
+relationships among characters.
+A potential extension for discrete characters is the Dollo model, which assumes a single origin
+followed by losses without regain (Gould 1970; Nicholls and Gray 2006).
+For continuous characters, the Ornstein–Uhlenbeck (OU) process models evolution under stabilizing
+selection toward an optimum (Hansen 1997). Adding these models would broaden the evolutionary 
+scenarios that `msim` can represent.
 
-Currently, our simulator is implemented exclusively as a command-line interface, a design choice
-that prioritises computational efficiency, scriptability, and seamless integration into automated, 
-high-performance computing pipelines. While graphical user interfaces significantly lower the
-barrier to entry for empirical researchers and facilitate interactive parameter exploration or
-teaching, they introduce substantial maintenance overhead and cross-platform dependencies. To
-bridge the gap between accessibility and reproducibility in future releases, we aim to provide
-lightweight bindings for high-level scripting environments such as R, enabling seamless integration
-with established phylogenetic processing packages without compromising the performance or
-maintainability of the core engine.
-Anothor limitation is the single output format. Consequently, more conprehensive output options could be inplemented alongside the graphical interface.
+`msim` is currently distributed as a command-line tool, making it straightforward to script and
+integrate into automated and high-performance computing workflows. A graphical interface could
+make parameter exploration more accessible to new users and support teaching, though it would
+require additional development and maintenance. Bindings for R or other high-level languages could
+also connect `msim` to established phylogenetic workflows while retaining its C core. The program
+currently writes NEXUS files only; supporting additional output formats would make its results
+more broadly interoperable.
 
-In conclusion, although plenty of aspects remain to be improved, `msim` meets the requirements of most morphological simulations with easy operation and may serve as a useful tool to test new models or algorithms and evaluate the effects of assumption violations.
+Overall, `msim` provides a tool for further simulation studies of morphological character evolution.
+Researchers can use data simulated on known trees to develop and validate phylogenetic methods,
+and to assess how robust these methods are to violations of model assumptions (see Liu and Zhang
+2026; Wang and Zhang 2026 for examples).
+
+## Supplementray Material
+
+Source code of the simulator and example of Case 6 is available from GitHub:
+https://github.com/zhangchicool/msim.
+
+## Acknowledgements
+This research was supported by the National Key Research and Development Program of China
+(2023YFF0804502 to C.Z.) 
 
 
 ## References
 
-Gould S J. 1970. Dollo on Dollo's law: irreversibility and the status of evolutionary laws. Journal of the History of Biology 3(2):189-212.
-
-Nicholls, G. K., & Gray, R. D. 2006. Quantifying uncertainty in a stochastic Dollo model of vocabulary evolution. Phylogenetic methods and the prehistory of languages. 161-172.
-
-Maddison, W. P. 1993. Missing data versus missing characters in phylogenetic analysis. Systematic Biology 42(4):576-581.
-
-Simões, T. R., Vernygora, O. V., De Medeiros, B. A., & Wright, A. M. 2023. Handling logical character dependency in phylogenetic inference: extensive performance testing of assumptions and solutions using simulated and empirical data. Systematic biology 72(3):662-680.
-
-Tarasov, S. 2019. Integration of anatomy ontologies and evo-devo using structured Markov models suggests a new framework for modeling discrete phenotypic traits. Systematic biology 68(5):698-716.
-
-Tarasov, S. 2023. New phylogenetic Markov models for inapplicable morphological characters. Systematic biology 72(3):681-693.
-
-Kelly, L. J., Nicholls, G. K., Ryder, R. J., & Welch, D. 2023. TraitLab: a Matlab package for fitting and simulating binary tree-like data. arXiv preprint arXiv:2308.09060.
-
-Guillerme, T. 2024. treats: A modular R package for simulating trees and traits. Methods in Ecology and Evolution 15(4):647-656.
-
-Revell, L. J. 2024. phytools 2.0: an updated R ecosystem for phylogenetic comparative methods (and other things). PeerJ 12, e16505.
-
-Barido-Sottani, J., Saupe, E. E., Smiley, T. M., Soul, L. C., Wright, A. M., & Warnock, R. C. 2020. Seven rules for simulations in paleobiology. Paleobiology 46(4):435-444.
-
-
 Álvarez-Carretero S., Goswami A., Yang Z., dos Reis M. 2019. Bayesian estimation of species
 divergence times using correlated quantitative characters. Systematic Biology 68:967–986.
+
+Barido-Sottani, J., Saupe, E. E., Smiley, T. M., Soul, L. C., Wright, A. M., & Warnock, R. C. 2020.
+Seven rules for simulations in paleobiology. Paleobiology 46(4):435-444.
 
 Darriba D., Flouri T., Stamatakis A. 2018. The state of software for evolutionary biology. Molecular
 Biology and Evolution 35:1037–1046.
@@ -526,6 +537,12 @@ more poorly than DNA sequences and call into question the Mkv model. Systematic 
 Goloboff P.A., Torres A., Arias J.S. 2018. Weighted parsimony outperforms other methods of
 phylogenetic inference under models appropriate for morphology. Cladistics 34:407–437.
 
+Gould S.J. 1970. Dollo on Dollo's law: irreversibility and the status of evolutionary laws. Journal
+of the History of Biology 3(2):189-212.
+
+Hansen T.F. 1997. Stabilizing selection and the comparative analysis of adaptation. Evolution
+51(5):1341–1351.
+
 Harrison L.B., Larsson H.C.E. 2015. Among-character rate variation distributions in phylogenetic
 analysis of discrete morphological characters. Systematic Biology 64:307–324.
 
@@ -550,8 +567,14 @@ morphological characters. Paleobiology 52:80–88.
 Maddison D.R., Swofford D.L., Maddison W.P. 1997. NEXUS: an extensible file format for systematic
 information. Systematic Biology 46:590–621.
 
+Maddison W.P. 1993. Missing data versus missing characters in phylogenetic analysis. Systematic
+Biology 42(4):576-581.
+
 Mulvey L.P.A., Brandler T., Capobianco A., Warnock R.C.M., Barido-Sottani J. 2026. MorphSim: an R
 package for simulating discrete morphological data. Methods in Ecology and Evolution 17:2018–2027.
+
+Nicholls G.K., Gray R.D. 2006. Quantifying uncertainty in a stochastic Dollo model of 
+vocabulary evolution. Phylogenetic methods and the prehistory of languages. 161-172.
 
 O'Reilly J.E., Puttick M.N., Parry L., Tanner A.R., Tarver J.E., Fleming J., Pisani D., Donoghue
 P.C.J. 2016. Bayesian methods outperform parsimony but at the expense of precision in the estimation
@@ -570,9 +593,6 @@ phylogenetic trees. Bioinformatics 30:2216–2218.
 Rambaut A., Grassly N.C. 1997. Seq-Gen: an application for the Monte Carlo simulation of DNA
 sequence evolution along phylogenetic trees. Computer Applications in the Biosciences 13:235–238.
 
-Rannala B., Yang Z. 2007. Inferring speciation times under an episodic molecular clock. Systematic
-Biology 56:453–466.
-
 Revell L.J. 2012. phytools: an R package for phylogenetic comparative biology (and other things).
 Methods in Ecology and Evolution 3:217–223.
 
@@ -587,8 +607,17 @@ Ronquist F., Klopfstein S., Vilhelmsen L., Schulmeister S., Murray D.L., Rasnits
 total-evidence approach to dating with fossils, applied to the early radiation of the Hymenoptera.
 Systematic Biology 61:973–999.
 
+Tarasov S. 2019. Integration of anatomy ontologies and evo-devo using structured Markov models
+suggests a new framework for modeling discrete phenotypic traits. Systematic biology 68(5):698-716.
+
+Tarasov S. 2023. New phylogenetic Markov models for inapplicable morphological characters. 
+Systematic biology 72(3):681-693.
+
 Tuffley C., Steel M. 1997. Links between maximum likelihood and maximum parsimony under a simple
 model of site substitution. Bulletin of Mathematical Biology 59:581–607.
+
+Wang Z., Zhang C. 2026. An implementation of the Brownian motion model for Bayesian phylogenetic
+inference using continuous traits with missing states. Paleobiology 52:163–171.
 
 Wright A.M. 2019. A systematist's guide to estimating Bayesian phylogenies from morphological
 data. Insect Systematics and Diversity 3:2.
