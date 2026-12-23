@@ -1,11 +1,12 @@
 
 # msim: A Simulator for Discrete and Continuous Morphological Evolution
 
-**Xueer Liu**<sup>1</sup> and **Chi Zhang**<sup>2,3</sup>
+**Xueer Liu**<sup>1,2</sup> and **Chi Zhang**<sup>3,4</sup>
 
 <sup>1</sup> School of Life Sciences, Yunnan University, Kunming 650500, Yunnan, China<br>
-<sup>2</sup> Key Laboratory of Vertebrate Evolution and Human Origins, Institute of Vertebrate Paleontology and Paleoanthropology, Chinese Academy of Sciences, Beijing 100044, China<br>
-<sup>3</sup> University of Chinese Academy of Sciences, Beijing 101408, China
+<sup>2</sup> Southwest United Graduate School, Kunming 650092, China<br>
+<sup>3</sup> Key Laboratory of Vertebrate Evolution and Human Origins, Institute of Vertebrate Paleontology and Paleoanthropology, Chinese Academy of Sciences, Beijing 100044, China<br>
+<sup>4</sup> University of Chinese Academy of Sciences, Beijing 101408, China
 
 
 **Abstract**
