@@ -3,9 +3,9 @@
 
 **Xueer Liu**<sup>1</sup> and **Chi Zhang**<sup>2,3</sup>
 
-<sup>1</sup> School of Life Sciences, Yunnan University, Kumming 650500, Yunnan, China  
+<sup>1</sup> School of Life Sciences, Yunnan University, Kunming 650500, Yunnan, China
 <sup>2</sup> Key Laboratory of Vertebrate Evolution and Human Origins, Institute of Vertebrate
- Paleontology and Paleoanthropology, Chinese Academy of Sciences, Beijing 100044, China  
+ Paleontology and Paleoanthropology, Chinese Academy of Sciences, Beijing 100044, China
 <sup>3</sup> University of Chinese Academy of Sciences, Beijing 101408, China
 
 
@@ -14,15 +14,15 @@
 Simulation is essential for evaluating phylogenetic methods, yet existing tools often focus on a
 single morphological data type or require users to combine separate workflows. We present `msim`, a
 standalone program for simulating discrete and continuous morphological characters along
-phylogenetic trees. Discrete characters evolve under continuous-time Markov chains, including
-user-defined rate matrices and correlated evolution among pairs or triplets of binary characters;
-continuous characters evolve under univariate or multivariate Brownian motion, with correlations
-specified by the user. For both data types, `msim` supports rate variation among characters and
-branches, with branch-rate heterogeneity shared within user-defined partitions. It can combine
-discrete and continuous characters, introduce missing data at different levels in fossil and extant
-taxa, and write the simulated matrix, generating tree, and fossil ages to a NEXUS file for analysis
-in MrBayes. Written in C without external dependencies, `msim` provides a lightweight tool for
-generating diverse morphological datasets for reproducible simulation studies.
+phylogenetic trees. For discrete characters, `msim` uses continuous-time Markov chains that
+support user-defined rate matrices and correlated evolution among pairs or triplets of binary
+characters. Continuous characters evolve under univariate or multivariate Brownian motion, with
+correlations specified by the user. For both data types, `msim` supports rate variation among
+characters and branches, with branch-rate heterogeneity shared within user-defined partitions.
+It can combine discrete and continuous characters, introduce missing data at different levels in
+fossil and extant taxa, and write the simulated matrix, generating tree, and fossil ages to a
+NEXUS file for analysis in MrBayes. Written in C without external dependencies, `msim` provides a
+lightweight tool for generating diverse morphological data sets for reproducible simulation studies.
 
 
 **Keywords:** Brownian motion, correlated characters, Markov chain, rate heterogeneity, simulation
@@ -56,9 +56,9 @@ First, characters are often not independent: they are coded from structures that
 and functional pathways, which leads to correlated evolution among discrete characters and to
 integration among continuous characters (Klingenberg 2008; Liu and Zhang 2026). Second, evolutionary
 rates vary substantially among characters and among lineages (Harrison and Larsson 2015; Goloboff et
-al. 2019), and different groups of characters may follow different rate patterns. Third, 
+al. 2019), and different groups of characters may follow different rate patterns. Third,
 morphological matrices usually include only characters that are variable among the sampled taxa
-(Lewis 2001),  contain much more missing data for fossil taxa than for extant taxa, and occationally
+(Lewis 2001), contain much more missing data for fossil taxa than for extant taxa, and occasionally
 combine discrete and continuous characters.
 General-purpose tools such as phytools (Revell 2012), geiger (Pennell et al. 2014) and
 RevBayes (Höhna et al. 2016), as well as the recent R package MorphSim (Mulvey et al. 2026), can
@@ -73,11 +73,11 @@ characters can evolve in a correlated manner. Continuous characters evolve under
 multivariate Brownian motion, with correlations specified by a user-supplied matrix.
 For both data types, rates can vary among characters and among branches, with branch rates shared
 within user-defined partitions. `msim` also introduces missing data at different levels in fossil
-and extant taxa, and writes the simulated matrix, the true tree and the fossil ages in a NEXUS file
+and extant taxa and writes the simulated matrix, the true tree, and the fossil ages to a NEXUS file
 that can be analysed directly in MrBayes (Ronquist et al. 2012a). Because it is written in C and has
 no external dependencies, `msim` is fast and can be easily integrated into simulation pipelines
 (Barido-Sottani et al. 2020). In the following sections, we describe the models implemented in
- `msim`, its command-line interface, and several examples of its use.
+`msim`, its command-line interface, and several examples of its use.
 
 ## Character generation models
 
@@ -89,7 +89,7 @@ $\boldsymbol{\pi}$, from which the root state is drawn (Yang 2014). Only charact
 variable across the tips are retained, consistent with standard empirical practice (Lewis 2001);
 characters that are constant across the tips are re-simulated.
 
-#### Independent characters of $k$ states
+#### Independent characters with $k$ states
 
 Under a generalisation of the Felsenstein (1981) model, here termed the Fkv model ("v" indicating
 that only variable characters are retained), a character with $k$ states evolves as a CTMC with rate
@@ -124,7 +124,7 @@ $$P_{ij}(r \mu t) = \pi_j + (\delta_{ij} - \pi_j)\thinspace e^{-\beta r \mu t},$
 where $\delta_{ij}$ is the Kronecker delta.
 
 The stationary frequencies are either equal (Mkv) or drawn independently for each character from a
-symmetric Dirichlet distribution with concentration parameter $\alpha_\pi$, which generates 
+symmetric Dirichlet distribution with concentration parameter $\alpha_\pi$, which generates
 heterogeneity across characters.
 
 #### Correlated binary characters (doublets and triplets)
@@ -141,7 +141,7 @@ b\pi_{00} & 0         & \cdot     & d\pi_{11} \\
 0         & c\pi_{01} & d\pi_{10} & \cdot
 \end{pmatrix},$$
 
-where rows and columns correspond to states 00, 01, 10 and 11, $(a, b, c, d)$ are the
+where rows and columns correspond to states 00, 01, 10, and 11; $(a, b, c, d)$ are the
 exchangeability rates, and $(\pi_{00}, \pi_{01}, \pi_{10}, \pi_{11})$ are the stationary
 frequencies. As before, the diagonal entries make each row sum to zero.
 
@@ -175,11 +175,11 @@ tips.
 ### Continuous characters
 
 Continuous characters evolve under Brownian motion (BM; Felsenstein 1973). Along a branch of length
-$t$, a character changes by a normally distributed amount with mean zero and variance $r \mu t$, 
+$t$, a character changes by a normally distributed amount with mean zero and variance $r \mu t$,
 where $\mu$ is the base evolutionary rate and $r$ is the relative rate of that character on that
-branch (§ Evolutionary rate heterogeneity). 
+branch (§ Evolutionary rate heterogeneity).
 Because BM has no stationary distribution and a different root value would only shift all tip values
-of a character by the same constant, which affects neither the likelihood under BM nor the rescaled 
+of a character by the same constant, which affects neither the likelihood under BM nor the rescaled
 output, the root value is fixed at zero without loss of generality (Felsenstein 1973, 1985).
 
 #### Independent characters
@@ -239,15 +239,15 @@ topology but with its own effective branch lengths, $\rho_{g,b} t$. This resembl
 "no-common-mechanism" (NCM) model of Tuffley and Steel (1997), in which each character has its own
 free branch lengths and under which maximum likelihood and maximum parsimony choose the same tree
 for symmetric models of character change. The two models are not identical, however. In `msim`, the
-character-specific branch lengths are random draws whose mean equals the branch lengths of the input
-tree, so the characters still share some information about branch lengths, and this shared
+character-specific branch lengths are random draws whose means equal the corresponding lengths in
+the input tree, so the characters still share some information about branch lengths, and this shared
 information diminishes as $v$ increases. One partition per character combined with a large $v$
 therefore generates data that approximate the NCM model.
 
 For variation among characters, each character $j$ has a character component
 $\gamma_j \sim \text{Gamma}(\alpha, \alpha)$, with mean 1 and variance $1/\alpha$ (Yang 1993), which
 is drawn once and applied to all branches of the tree. Thus, characters with small $\gamma_j$ evolve
-slowly and those with large $\gamma_j$ evolve fast throughout the tree.
+slowly and those with large $\gamma_j$ evolve quickly throughout the tree.
 In `msim`, setting $\alpha = 0$ switches off this component ($\gamma_j = 1$ for all characters).
 
 In both character types, the relative rate $r_j$ multiplies the branch length. For discrete
@@ -271,9 +271,9 @@ matrix and trees in NEXUS format (Maddison et al. 1997) for MrBayes (Ronquist et
 ./msim -i <input.tre> -o <output.nex> [options]
 ```
 
-The command-line options are listed in Table 1. The `-c` and `-d` options each take one argument of
-seven space-separated values, which must be enclosed in quotes (single or double) so the shell
-passes it as a single string; the values are defined in Table 2.
+The command-line options are listed in Table 1. The `-c` and `-d` options each take seven
+space-separated values enclosed in quotes (single or double) so the shell passes them as a single
+argument. The values are defined in Table 2.
 
 **Table 1.** Command-line options of `msim`.
 
@@ -297,7 +297,7 @@ passes it as a single string; the values are defined in Table 2.
 | `nChar` | both | Number of characters $p$ |
 | `nPart` | both | Number of partitions ($\le p$) |
 | `scale` | `-c` | Output scaling: 1 = rescale to [0, 1]; 2 = standardise (mean 0, SD 1); other = unscaled |
-| `nState`| `-d` | Character type: 2–10 = independent $k$-states; `-2` = correlated binary doublet; `-3` = correlated binary triplet |
+| `nState`| `-d` | Character type: 2–10 = independent $k$-state; `-2` = correlated binary doublet; `-3` = correlated binary triplet |
 | `alpha` | both | Shape $\alpha$ of the gamma character rates $\gamma_j$ (0 = no variation among characters) |
 | `cRate` | both | Base evolutionary rate $\mu$ per character |
 | `rrVar` | both | Variance $v$ of the lognormal branch rates $\rho_{g,b}$ (0 = strict clock) |
@@ -308,9 +308,9 @@ passes it as a single string; the values are defined in Table 2.
 
 The input tree must be a rooted time tree, with branch lengths in units of time. Tips whose age is
 greater than zero (i.e., tips that do not reach the present) are treated as fossil taxa, and the
-other tips as extant taxa; an ultrametric tree therefore contains only extant taxa.  If the input
-file contains several trees, each tree is simulated in turn with the same settings, and a complete
-NEXUS data set is written for each tree to the same output file.
+other tips as extant taxa; an ultrametric tree therefore contains only extant taxa. If the input
+file contains several trees, characters are simulated on each tree in turn with the same settings,
+and a complete NEXUS data set for each tree is written to the same output file.
 
 By default, `msim` uses a time-based random seed; add `-s <int>` to the arguments to make a
 simulation reproducible.
@@ -348,7 +348,7 @@ state frequencies are equal.
 
 The relative rate of each character, $\gamma_j$, is drawn from a Gamma(0.8, 0.8) distribution
 ($\alpha = 0.8$), which has mean 1 and variance 1/0.8 = 1.25. Because the shape is below 1, the
-distribution is L-shaped, meaning many characters evolve slowly and a few evolve fast. For each
+distribution is L-shaped, meaning many characters evolve slowly and a few evolve quickly. For each
 character, the relative rate multiplies the branch lengths across the whole tree, so the average
 rate stays at 1. Other settings are as in Case 1: a single rate partition, a strict clock, and no
 missing data.
@@ -374,9 +374,9 @@ differ between partitions. There is no further rate variation among characters (
 the base rate is $\mu = 1$. On average, half of the states are missing in fossil taxa and 10% in
 extant taxa.
 
-To simulate correlated triplets instead, set `nState` to `-3`. It is recommanded to choose `nChar`
-as a multiple of 3 so that all triplets are complete.  Instead of drawing the rates at random, a
-user-defined $4 \times 4$ rate matrix (or $8 \times 8$ for triplets) can be supplied with `-Q`, 
+To simulate correlated triplets instead, set `nState` to `-3`. We recommend choosing a multiple of
+3 for `nChar` so that all triplets are complete. Instead of drawing the rates at random, you can
+supply a user-defined $4 \times 4$ rate matrix (or $8 \times 8$ for triplets) with `-Q`,
 with rows and columns ordered as 00, 01, 10, 11 (or 000, 001, …, 111). `msim` then computes its
 stationary frequencies, rescales it to a mean rate of 2 (or 3), and uses it for all doublets (or
 triplets).
@@ -390,7 +390,7 @@ triplets).
 This command simulates 20 continuous characters evolving along the tree under Brownian motion,
 starting from a value of 0 at the root. Because `-R` is not given, the characters are independent
 ($\mathbf{R} = \mathbf{I}$). All characters form a single partition with relative branch rates of 1
-($v = 0$), there is no rate variation among characters ($\alpha = 0$), and the base rate is
+($v = 0$). There is no rate variation among characters ($\alpha = 0$), and the base rate is
 $\mu = 1$. The simulated characters are unscaled (`scale` = 0) and there is no missing data.
 
 ### Case 5: correlated continuous characters with heterogeneous clock rates
@@ -412,9 +412,9 @@ $v = 4$, independently for the two partitions.
 
 After the simulation, each character is rescaled across the taxa to the range [0, 1] (`scale` = 1),
 which puts all characters on a common scale. Rescaling is a linear transformation and does not
-change the relative positions of the taxa for a character, but the branch lengths are scaled 
-overall.  Alternatively, setting `scale` to 2 standardises each character to mean 0 and standard
-deviation 1 across the taxa. After the rescaling, values are randomly replaced by `?` with
+change the relative positions of the taxa for a character, but the branch lengths are scaled
+overall. Alternatively, setting `scale` to 2 standardises each character to a mean of 0 and a
+standard deviation of 1 across the taxa. After rescaling, values are randomly replaced by `?` with
 probability 0.3 for fossil taxa and 0.3/5 = 0.06 for extant taxa.
 
 ### Case 6: combined discrete and continuous characters
@@ -445,7 +445,7 @@ distribution ($\alpha = 1$). Missing data are as in Case 3.
 
 The output is a single NEXUS file in which the 20 continuous characters (columns 1–20) are followed
 by the 20 discrete characters (columns 21–40). It can be analysed directly in MrBayes as a mixed
-data set (Figure 1). A fixed seed (`-s 12345`) is used, so that the data set shown in Figure 1 can 
+data set (Figure 1). A fixed seed (`-s 12345`) is used so that the data set shown in Figure 1 can
 be reproduced (Supplementary Material).
 
 ![](examples/case6.svg)
@@ -453,15 +453,15 @@ be reproduced (Supplementary Material).
 **Figure 1.** Example simulation for Case 6. (a) The true (rooted) tree used for the simulation;
 (b) the simulated data matrix in NEXUS format, containing both continuous and discrete characters;
 (c) the tree estimated from these data with MrBayes, which is unrooted because a non-clock analysis
-was preformed. The complete data set and commands are provided in the Supplementary Material.
+was performed. The complete data set and commands are provided in the Supplementary Material.
 
 
 ## Discussion
 
 Developing and maintaining scientific software under academic constraints can be difficult. High
 personnel turnover and limited maintenance funding can contribute to technical debt and subtle
-implementation defects that undermine long-term sustainability (Darriba et al., 2018). We have
-favored a modular architecture over a broader feature set, but `msim` still needs expanded model
+implementation defects that undermine long-term sustainability (Darriba et al. 2018). We have
+favoured a modular architecture over a broader feature set, but `msim` still needs expanded model
 coverage and further software testing and hardening.
 
 `msim` implements widely used models of morphological evolution, including Mk-type models for
@@ -469,35 +469,40 @@ discrete characters, Brownian motion for continuous characters, and evolutionary
 Several important processes remain outside its current scope. Logical dependence, in which the
 applicability or state of one character depends on another, is common in morphological data but
 remains challenging to model (Maddison 1993). Explicit approaches include the embedded-dependency
-(ED) model and structured Markov models (Tarasov 2019, 2023), which require users to specify 
-relationships among characters.
+(ED) model and structured Markov models (Tarasov 2019, 2023), which require users to specify
+relationships among characters. This can be done using the `-Q` option, although post-processing
+is required to convert the character states.
 A potential extension for discrete characters is the Dollo model, which assumes a single origin
 followed by losses without regain (Gould 1970; Nicholls and Gray 2006).
-For continuous characters, the Ornstein–Uhlenbeck (OU) process models evolution under stabilizing
-selection toward an optimum (Hansen 1997). Adding these models would broaden the evolutionary 
+For continuous characters, the Ornstein–Uhlenbeck (OU) process models evolution under stabilising
+selection towards an optimum (Hansen 1997). Adding these models would broaden the evolutionary
 scenarios that `msim` can represent.
 
 `msim` is currently distributed as a command-line tool, making it straightforward to script and
 integrate into automated and high-performance computing workflows. A graphical interface could
 make parameter exploration more accessible to new users and support teaching, though it would
-require additional development and maintenance. Bindings for R or other high-level languages could
-also connect `msim` to established phylogenetic workflows while retaining its C core. The program
-currently writes NEXUS files only; supporting additional output formats would make its results
-more broadly interoperable.
+require additional development and maintenance. Bindings for R (R Core Team 2026) or other
+high-level languages could also connect `msim` to established phylogenetic workflows while
+retaining its C core. The program currently writes NEXUS files only. NEXUS is a widely supported
+format that many other programs can read or import, including RevBayes (Höhna et al. 2016)
+and BEAST (Drummond et al. 2012; Bouckaert et al. 2014). However, supporting additional output
+formats would make its results more broadly interoperable.
 
 Overall, `msim` provides a tool for further simulation studies of morphological character evolution.
 Researchers can use data simulated on known trees to develop and validate phylogenetic methods,
 and to assess how robust these methods are to violations of model assumptions (see Liu and Zhang
-2026; Wang and Zhang 2026 for examples).
+2026; Wang and Zhang 2026 for examples). Because simulations provide known ground truth, they can
+also generate labelled data for training and evaluating machine-learning methods (Wang et al.
+2023), although performance largely depends on the parameter settings used in the simulations.
 
-## Supplementray Material
+## Supplementary Material
 
-Source code of the simulator and example of Case 6 is available from GitHub:
+The simulator's source code and the files for Case 6 are available on GitHub:
 https://github.com/zhangchicool/msim.
 
 ## Acknowledgements
 This research was supported by the National Key Research and Development Program of China
-(2023YFF0804502 to C.Z.) 
+(2023YFF0804502 to C.Z.).
 
 
 ## References
@@ -508,6 +513,10 @@ divergence times using correlated quantitative characters. Systematic Biology 68
 Barido-Sottani, J., Saupe, E. E., Smiley, T. M., Soul, L. C., Wright, A. M., & Warnock, R. C. 2020.
 Seven rules for simulations in paleobiology. Paleobiology 46(4):435-444.
 
+Bouckaert R., Heled J., Kühnert D., Vaughan T., Wu C.-H., Xie D., Suchard M.A., Rambaut A.,
+Drummond A.J. 2014. BEAST 2: A software platform for Bayesian evolutionary analysis. PLoS
+Computational Biology 10(4):e1003537.
+
 Darriba D., Flouri T., Stamatakis A. 2018. The state of software for evolutionary biology. Molecular
 Biology and Evolution 35:1037–1046.
 
@@ -516,6 +525,9 @@ factors. BIT Numerical Mathematics 40:640–651.
 
 Drummond A.J., Ho S.Y.W., Phillips M.J., Rambaut A. 2006. Relaxed phylogenetics and dating with
 confidence. PLoS Biology 4:e88.
+
+Drummond A.J., Suchard M.A., Xie D., Rambaut A. 2012. Bayesian phylogenetics with BEAUti and the
+BEAST 1.7. Molecular Biology and Evolution 29:1969–1973.
 
 Felsenstein J. 1973. Maximum-likelihood estimation of evolutionary trees from continuous characters.
 American Journal of Human Genetics 25:471–492.
@@ -573,7 +585,7 @@ Biology 42(4):576-581.
 Mulvey L.P.A., Brandler T., Capobianco A., Warnock R.C.M., Barido-Sottani J. 2026. MorphSim: an R
 package for simulating discrete morphological data. Methods in Ecology and Evolution 17:2018–2027.
 
-Nicholls G.K., Gray R.D. 2006. Quantifying uncertainty in a stochastic Dollo model of 
+Nicholls G.K., Gray R.D. 2006. Quantifying uncertainty in a stochastic Dollo model of
 vocabulary evolution. Phylogenetic methods and the prehistory of languages. 161-172.
 
 O'Reilly J.E., Puttick M.N., Parry L., Tanner A.R., Tarver J.E., Fleming J., Pisani D., Donoghue
@@ -589,6 +601,9 @@ Biology 67:328–339.
 Pennell M.W., Eastman J.M., Slater G.J., Brown J.W., Uyeda J.C., FitzJohn R.G., Alfaro M.E., Harmon
 L.J. 2014. geiger v2.0: an expanded suite of methods for fitting macroevolutionary models to
 phylogenetic trees. Bioinformatics 30:2216–2218.
+
+R Core Team. 2026. R: A language and environment for statistical computing. R Foundation for
+Statistical Computing, Vienna, Austria. https://www.R-project.org/.
 
 Rambaut A., Grassly N.C. 1997. Seq-Gen: an application for the Monte Carlo simulation of DNA
 sequence evolution along phylogenetic trees. Computer Applications in the Biosciences 13:235–238.
@@ -608,13 +623,17 @@ total-evidence approach to dating with fossils, applied to the early radiation o
 Systematic Biology 61:973–999.
 
 Tarasov S. 2019. Integration of anatomy ontologies and evo-devo using structured Markov models
-suggests a new framework for modeling discrete phenotypic traits. Systematic biology 68(5):698-716.
+suggests a new framework for modeling discrete phenotypic traits. Systematic Biology 68(5):698-716.
 
-Tarasov S. 2023. New phylogenetic Markov models for inapplicable morphological characters. 
-Systematic biology 72(3):681-693.
+Tarasov S. 2023. New phylogenetic Markov models for inapplicable morphological characters.
+Systematic Biology 72(3):681-693.
 
 Tuffley C., Steel M. 1997. Links between maximum likelihood and maximum parsimony under a simple
 model of site substitution. Bulletin of Mathematical Biology 59:581–607.
+
+Wang Z., Sun J., Gao Y., Xue Y., Zhang Y., Li K., Zhang W., Zhang C., Zu J., Zhang L. 2023.
+Fusang: a framework for phylogenetic tree inference via deep learning. Nucleic Acids Research
+51(20):10909–10923.
 
 Wang Z., Zhang C. 2026. An implementation of the Brownian motion model for Bayesian phylogenetic
 inference using continuous traits with missing states. Paleobiology 52:163–171.
