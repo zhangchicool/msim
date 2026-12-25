@@ -88,6 +88,8 @@ Discrete characters evolve along the branches of a phylogeny as continuous-time 
 $\boldsymbol{\pi}$, from which the root state is drawn (Yang 2014). Only characters that are
 variable across the tips are retained, consistent with standard empirical practice (Lewis 2001);
 characters that are constant across the tips are re-simulated.
+Missing data are assigned afterward, so an output character may appear constant or entirely
+missing among observed tip states.
 
 #### Independent characters with $k$ states
 
@@ -156,21 +158,25 @@ which is Kolmogorov's criterion for reversibility around the cycle 00 → 01 →
 For each doublet, the stationary frequencies are either equal or drawn from a symmetric Dirichlet
 distribution (as for Fkv with parameter $\alpha_\pi$), and the exchangeability rates are drawn from
 a separate symmetric distribution with parameter $\alpha_e$, generating heterogeneity across
-doublets. $\mathbf Q_2$ is then rescaled so that the expected substitution rate per binary
-character equals 1. Because each transition changes exactly one character, this is equivalent to
-setting the expected rate of the 4-state chain, $-\sum_i \pi_i q_{ii}$, to 2. Evolution along each
-branch is simulated using the jump chain, which alternates exponential waiting times with state
-changes (Gillespie 1977; Yang 2014). The 4-state value at each tip is then decoded into a pair of
-binary character states. Both binary characters must be variable across the tips; doublets that do
-not satisfy this condition are re-simulated.
+doublets. $\mathbf Q_2$ is then rescaled so that the expected substitution rate of the 4-state
+chain, $-\sum_i \pi_i q_{ii}$, is 2, or 1 on average per component binary character. 
+Evolution along each branch is simulated using the jump chain, which alternates exponential waiting
+times with state changes (Gillespie 1977; Yang 2014). The 4-state value at each tip is then decoded
+into a pair of binary character states. Both binary characters must be variable across the tips;
+doublets that do not satisfy this condition are re-simulated.
 
 An analogous model, $\mathbf Q_3$, is defined for correlated triplets of binary characters, with 8
 states, 8 stationary frequencies and 12 exchangeability rates (Liu and Zhang 2026). The allowed
 transitions form a 3-dimensional cube: two states are connected if and only if they differ in
 exactly one binary digit. Parameters are drawn and evolution is simulated as for doublets, except
-that $\mathbf Q_3$ is rescaled so that the expected rate of the 8-state chain equals 3 (i.e., 1 per
-binary character). All three decoded binary characters of each triplet must be variable across the
-tips.
+that $\mathbf Q_3$ is rescaled so that the expected rate of the 8-state chain equals 3, or 1 on
+average per component binary character. All three decoded binary characters of each triplet must be
+variable across the tips.
+
+The single-bit transition restriction and reversibility described here apply to the built-in
+doublet and triplet models. A user-defined `-Q` matrix can allow multi-bit transitions and need not
+be reversible, provided the resulting chain has a unique stationary distribution with positive
+frequencies.
 
 ### Continuous characters
 
@@ -238,11 +244,10 @@ extreme, when each character forms its own partition, every character evolves on
 topology but with its own effective branch lengths, $\rho_{g,b} t$. This resembles the
 "no-common-mechanism" (NCM) model of Tuffley and Steel (1997), in which each character has its own
 free branch lengths and under which maximum likelihood and maximum parsimony choose the same tree
-for symmetric models of character change. The two models are not identical, however. In `msim`, the
+for symmetric models of character change. The two models are not identical: in `msim`, the
 character-specific branch lengths are random draws whose means equal the corresponding lengths in
-the input tree, so the characters still share some information about branch lengths, and this shared
-information diminishes as $v$ increases. One partition per character combined with a large $v$
-therefore generates data that approximate the NCM model.
+the input tree, rather than freely fitted parameters. This is a qualitative analogy, not an
+approximation to the NCM model as $v$ increases.
 
 For variation among characters, each character $j$ has a character component
 $\gamma_j \sim \text{Gamma}(\alpha, \alpha)$, with mean 1 and variance $1/\alpha$ (Yang 1993), which
@@ -364,8 +369,8 @@ characters. Each pair evolves jointly as one four-state character (00, 01, 10, 1
 character of a pair can change at a time (no direct 00 ↔ 11 or 01 ↔ 10 changes). For each pair, the
 exchangeability rates $(a, b, c, d)$ are drawn from a symmetric Dirichlet(1, 1, 1, 1) distribution
 ($\alpha_e = 1$), and the frequencies of the four joint states are also drawn from a symmetric
-Dirichlet(1, 1, 1, 1) distribution ($\alpha_\pi = 1$). The $\mathbf Q_2$ matrix is rescaled to a
-mean rate of 2 for the pair, that is, 1 per character.
+Dirichlet(1, 1, 1, 1) distribution ($\alpha_\pi = 1$). The $\mathbf Q_2$ matrix is rescaled to an
+expected joint-state rate of 2, or 1 on average per component character.
 
 The characters are split into two partitions of 10 characters (5 pairs) each. On each branch, the
 relative rate $\rho_{g,b}$ is drawn from a lognormal distribution with mean 1 and variance $v = 4$,
@@ -377,9 +382,9 @@ extant taxa.
 To simulate correlated triplets instead, set `nState` to `-3`. We recommend choosing a multiple of
 3 for `nChar` so that all triplets are complete. Instead of drawing the rates at random, you can
 supply a user-defined $4 \times 4$ rate matrix (or $8 \times 8$ for triplets) with `-Q`,
-with rows and columns ordered as 00, 01, 10, 11 (or 000, 001, …, 111). `msim` then computes its
-stationary frequencies, rescales it to a mean rate of 2 (or 3), and uses it for all doublets (or
-triplets).
+with rows and columns ordered as 00, 01, 10, 11 (or 000, 001, 010, 011, 100, 101, 110, 111).
+`msim` then computes its stationary frequencies, rescales it to a mean rate of 2 (or 3), and uses
+it for all doublets (or triplets).
 
 ### Case 4: independent continuous characters evolving under a single rate
 
@@ -400,8 +405,8 @@ $\mu = 1$. The simulated characters are unscaled (`scale` = 0) and there is no m
 ```
 
 The $20 \times 20$ correlation matrix is specified in `cor.txt` (Supplementary Material). It must be
-symmetric and positive definite, with diagonal elements equal to 1 and off-diagonal elements between
-$-1$ and 1.
+symmetric and positive definite, with diagonal elements equal to 1 and off-diagonal elements
+strictly between -1 and 1.
 
 Characters evolve under multivariate Brownian motion, so the variance accumulated along a branch is
 the product of the branch length, the base rate ($\mu = 1$), and the relative rate of the branch for
@@ -412,10 +417,10 @@ $v = 4$, independently for the two partitions.
 
 After the simulation, each character is rescaled across the taxa to the range [0, 1] (`scale` = 1),
 which puts all characters on a common scale. Rescaling is a linear transformation and does not
-change the relative positions of the taxa for a character, but the branch lengths are scaled
-overall. Alternatively, setting `scale` to 2 standardises each character to a mean of 0 and a
-standard deviation of 1 across the taxa. After rescaling, values are randomly replaced by `?` with
-probability 0.3 for fossil taxa and 0.3/5 = 0.06 for extant taxa.
+change the relative positions of the taxa for a character. Alternatively, setting `scale` to 2 
+standardises each character to a mean of 0 and a standard deviation of 1 across the taxa. After
+rescaling, values are randomly replaced by `?` with probability 0.3 for fossil taxa and 0.3/5 = 0.06
+for extant taxa.
 
 ### Case 6: combined discrete and continuous characters
 
@@ -470,8 +475,8 @@ Several important processes remain outside its current scope. Logical dependence
 applicability or state of one character depends on another, is common in morphological data but
 remains challenging to model (Maddison 1993). Explicit approaches include the embedded-dependency
 (ED) model and structured Markov models (Tarasov 2019, 2023), which require users to specify
-relationships among characters. This can be done using the `-Q` option, although post-processing
-is required to convert the character states.
+relationships among characters. This could be done using the `-Q` option, although post-processing
+is likely required to convert the character states.
 A potential extension for discrete characters is the Dollo model, which assumes a single origin
 followed by losses without regain (Gould 1970; Nicholls and Gray 2006).
 For continuous characters, the Ornstein–Uhlenbeck (OU) process models evolution under stabilising
